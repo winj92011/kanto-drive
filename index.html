@@ -25,8 +25,8 @@ body:has(dialog[open]){overflow:hidden}summary{padding-block:12px;cursor:pointer
 @media(max-width:365px){.variants button{font-size:13px}}
 </style>
 <header id="cover"><nav><b>KANTO / 山海志</b><div class="tools"><button id="fav"></button><button id="share" title="分享当日摘要" aria-label="分享当日摘要"><i data-lucide="share-2"></i></button></div></nav><div id="head"></div></header>
-<main><div class="rail" id="routes"></div><div id="topActions"><strong id="lineName"></strong><div class="utility"><button id="overviewBtn"></button><button id="posterBtn"></button></div></div><div class="row" id="mall"></div><div class="row timeline" id="timeline"><div id="dates"></div><div class="tools"><button class="outline" id="play"></button><button class="outline" id="compare"></button></div></div><section id="body"></section></main>
-<footer><small>FIELD NOTES / 选线建议</small><h2>看山湖选 D，轻松逛街选 A。</h2><p>晴天、冬季装备齐全时，D 线把海边电车、富士山和箱根放进六天。若雪况不适合进山，优先考虑 A；B 适合看日出，C 适合走熔岩海岸。选好天气备选后，再核对住宿取消期限。四条线都只在 1 月 3 日泡汤。</p>
+<main><div class="rail" id="routes"></div><div id="topActions"><strong id="lineName"></strong><div class="utility"><button id="overviewBtn"></button><button id="posterBtn"></button></div></div><div class="row" id="mall"></div><div class="row timeline" id="timeline"><div id="dates"></div><div class="tools"><button class="outline" id="play"></button><button class="outline" id="compare"></button></div></div><div id="styleD" class="variants" role="group" aria-label="D 线安排"></div><section id="body"></section></main>
+<footer><small>FIELD NOTES / 选线建议</small><h2>看山湖选 D，轻松逛街选 A。</h2><p>晴天、冬季装备齐全时，D 线首选河口湖连住，御殿场泡汤和购物分两天。想搭海边电车就换镰仓与箱根版。若雪况不适合进山，优先考虑 A；B 适合看日出，C 适合走熔岩海岸。选好天气备选后，再核对住宿取消期限。四条线都只在 1 月 3 日泡汤。</p>
 <p>按每晚人民币 2,000 元以内筛单人房，优先锁定可取消的温泉宿，核对一泊二食与最晚到店时间。跨年看夜景，不把花火当作确定节目。图为沿线参考，地图连线不代表实际道路。</p>
 <details class="sources"><summary>富士箱根实景图署名与许可</summary><div id="attributions"></div></details><h3>出发前核对</h3><div id="checks"></div><small>规划参考，非预订凭证。勾选和首选路线仅保存在当前浏览器，不随摘要分享。</small></footer>
 <dialog id="posterDialog" aria-label="D 线手机总图"><div class="row"><a id="posterDownload" download="Kanto-D.jpg"><i data-lucide="download"></i>保存长图</a><button onclick="$('posterDialog').close()" aria-label="关闭长图"><i data-lucide="x"></i></button></div><img id="posterImage" alt="从镰仓到富士山，六日路线图"></dialog>
@@ -49,6 +49,51 @@ const byBoat=data[1]
 let summaryMode=location.hash.startsWith('#routes')
 const shortNames=cases.map(c=>c.short)
 const standardD=data[3].slice()
+const driveTo=(from,to,via)=>'https://www.google.com/maps/dir/?api=1&hl=zh-CN&travelmode=driving&origin='+encodeURIComponent(from)+'&destination='+encodeURIComponent(to)+(via?'&waypoints='+encodeURIComponent(via):'')
+const translated=u=>'https://translate.google.com/translate?sl=ja&tl=zh-CN&u='+encodeURIComponent(u)
+const clad='https://www.gotemba-hotelclad.jp/spa/',bath='https://www.gotemba-konohananoyu.jp/guide/'
+const lake='河口湖駅',hotel='ホテルクラッド 御殿場',outlet='御殿場プレミアム・アウトレット'
+const road=['中文高速路况','https://www.c-nexco.co.jp/zh-CHS/']
+const baseLake=[152,349],north=[120,331],south=[191,394],mallPoint=[239,476]
+const scenic=[
+ standardD[0],
+ {...standardD[3],date:dates[1],drive:'2.5–3.5',stay:'河口湖',title:'从东京湾开往富士山',desc:'有明 → 东京塔 → 中央道 → 河口湖 · 连住第一晚',
+ am:'跨年后睡到自然醒。09:30 从有明出发，车览东京塔，走中央道往河口湖。若导航已明显拥堵，直接出城。',
+ pm:'到湖边吃一碗山梨馎饦面。下午入住有停车位的普通酒店，留出日落前一小时沿湖散步。今天不追景点。',
+ tip:'先确认冬季胎、防滑链及道路管制。遇封路或明显结冰，留在低海拔，不走小路绕行。',
+ read:'优先北岸步行能到湖边的房间，连续住两晚。地图用河口湖站定位镇区，出发前换成酒店。',
+ extra:3080,alt:'东京塔 · 离城前',url:driveTo('有明ガーデン',lake,'東京タワー'),nav:'东京至河口湖',more:[road],coords:[[691,255],[666,240],[508,214],[321,226],[224,240],baseLake]},
+ {...standardD[3],date:dates[2],drive:'0.5–1.5',stay:'河口湖',title:'留一整天给富士山',desc:'河口湖北岸 → 大石公园 → 湖畔午餐 → 原酒店',
+ am:'第一轮晨景。天亮后看云量，晴天优先到大石公园，从北岸隔湖看富士山。带杯热饮，沿湖慢走，不赶下一个机位。',
+ pm:'午餐后留在湖区。晴天沿北岸散步，云厚就回酒店附近喝咖啡，等傍晚再看。不搬行李，不去箱根。',
+ tip:'大石公园是湖岸观景点，不是登山口。停车场满就换时间，不在路边等。下雪或路面结冰时只在住宿附近步行。',
+ read:'今天看不到山，明天还有山中湖；想看泉池则留给明天顺路经过的忍野。',
+ extra:3012,alt:'河口湖 · 北岸视野',url:driveTo(lake,'河口湖 大石公園'),nav:'大石公园',more:[road],coords:[baseLake,[163,335],north,[163,335],baseLake]},
+ {...standardD[2],date:dates[3],drive:'1.5–2.5',stay:'御殿场',title:'山中湖看山，御殿场泡汤',desc:'河口湖 → 山中湖长池亲水公园 → 御殿场 · 木之花之汤',
+ am:'第二轮晨景。早餐后出发，晴天到山中湖北岸长池亲水公园看富士山。云低时可用忍野八海替换，不必两处都赶。',
+ pm:'午饭后经东富士五湖道路去御殿场，争取 15:00 前后到 HOTEL CLAD。趁天亮泡木之花之汤，傍晚在附近吃饭，今晚不再开车。',
+ tip:'全程只泡这一天。避开箱根驿传沿线，仍要给奥莱周边车流留余量。积雪时以高速公路管制为准。',
+ read:'首选 HOTEL CLAD，住客可免费用相邻温泉。若超每晚 2,000 元预算，改住御殿场普通酒店，下午单买大浴场入场券，成人假日价 2,200 日元。房价和空房未核实。',
+ nav:'经山中湖去温泉',url:driveTo(lake,hotel,'山中湖 長池親水公園'),source:translated(bath),label:'温泉价格 · 机翻',raw:bath,
+ more:[['酒店温泉 · 机翻',translated(clad)],['忍野八海 · 中文',switches[3].source],['改走忍野八海',driveTo(lake,hotel,'忍野八海 駐車場')],road],coords:[baseLake,[170,372],south,[187,419],mallPoint]},
+ {...standardD[2],date:dates[4],drive:'2–3.5',stay:'舞滨',title:'御殿场逛足半天',desc:'御殿场奥莱 → 东名高速 → 东京湾舞滨',
+ photo:3022,caption:'御殿场奥莱 · 街景旧照',extra:3062,alt:'浦安海岸 · 东京湾',
+ am:'09:30 退房，先确认停车与行李安排。10:00 开门后看始祖鸟、猛犸象和 Salomon，挑两家试穿。住 CLAD 可步行进商场。',
+ pm:'午饭后看 Prada、Gucci 或其他喜欢的品牌。14:30 开始结账，15:00 左右离场回舞滨。若返程堵车，提前离开。',
+ tip:'1 月 4 日商场公告营业时间 10:00 至 20:00。约五小时含午餐，库存与折扣以现场为准。不再绕箱根或加第二次温泉。',
+ read:'晚宿舞滨是为了次日去成田更从容。若东名高速拥堵，以实际导航为准，不为赶晚饭压缩休息时间。',
+ nav:'奥莱至舞滨',url:driveTo(outlet,'舞浜駅'),more:[['营业时间 · 机翻',translated('https://www.premiumoutlets.co.jp/gotemba/information/info245.html')],road],coords:[mallPoint,[345,442],[465,405],[575,375],[650,319],[742,255]]},
+ standardD[5]
+]
+const scenicInfo={short:'富士优先',lead:'两次晨景，一晚温泉',why:'河口湖连住，御殿场先泡汤再购物。省去镰仓和箱根。',risk:'山区冰雪、返程车流',shop:'1/4 御殿场 · 5 小时',drive:scenic.map(d=>d.drive)}
+const wantsFuji=()=>location.hash.endsWith('-fuji')||(location.hash.startsWith('#routes')&&!location.hash.endsWith('-classic'))||(!location.hash&&localStorageChoice())
+function localStorageChoice(){try{return localStorage.getItem('coast2DStyle')!=='classic'}catch{return true}}
+let fuji=wantsFuji()
+function chooseFuji(v){stop();fuji=v;put('DStyle',v?'fuji':'classic');r=3;k=2;compare=false;draw()}
+function scenicMap(){
+ const labels=[[1020,164,'成田',0,-22],[691,255,'有明',-44,46],[742,255,'舞滨',65,44],[152,349,'河口湖',-10,-58],[191,394,'山中湖',92,-8],[239,476,'御殿场',0,49],[120,331,'大石公园',-5,52]]
+ return maps[3].slice(0,mapStart)+'<text x="40" y="64" fill="#a23750" font-size="32">D　富士优先 · 河口湖两晚</text><polyline fill="none" stroke="#b57887" stroke-width="5" points="'+scenic.flatMap(d=>d.coords).join(' ')+'"/>'+labels.map(([x,y,s,a,b])=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="#a23750"/><text font-size="28" fill="#123e40" text-anchor="middle" x="'+(x+a)+'" y="'+(y+b)+'">'+s+'</text>').join('')+'<path fill="#476684" d="M91 429l-17 26h34Z"/><text x="48" y="488" font-size="25">富士山</text></svg>'
+}
 function readBranch(){return {3:location.hash.includes('-oshino'),4:location.hash.includes('-rope')}}
 let option=readBranch()
 function branchHash(){return (option[3]?'-oshino':'')+(option[4]?'-rope':'')}
@@ -57,7 +102,7 @@ function chooseBranch(v){
  document.querySelector('.variants [aria-pressed=true]').focus({preventScroll:true})
 }
 function dayBranches(){
- if(r!==3||!switches[k])return ''
+ if(fuji||r!==3||!switches[k])return ''
  const items=k===3?['河口湖 · 大石公园','忍野八海 · 泉池']:['芦之湖 · 游船','大涌谷 · 缆车']
  return '<div class="variants" role="group" aria-label="当天线路">'+items.map((s,i)=>'<button aria-pressed="'+(option[k]===!!i)+'" onclick="chooseBranch('+!!i+')">'+s+'</button>').join('')+'</div>'
 }
@@ -66,11 +111,11 @@ function renderCredits(ids){
  if(!entries.length)return ''
  return '<div class="byline">实景图 · Wikimedia Commons，缩放或裁切，保留原许可。'+entries.map(p=>'<div>'+link(p.url,p.artist)+(p.link?link(p.link,p.license):p.license)+'</div>').join('')+'</div>'
 }
-function info(i){return i===1&&shopping?shopCase:cases[i]}
+function info(i){return i===3&&fuji?scenicInfo:i===1&&shopping?shopCase:cases[i]}
 function overview(){
  const list=data.map((days,i)=>{
   const item=info(i)
-  const image=days[[3,4,3,3][i]]
+  const image=days[i===3&&fuji?2:[3,4,3,3][i]]
   return '<article style="--c:'+colors[i]+'">'+photo(image.photo,image.caption)+'<strong>'+abc[i]+' · '+names[i]+'</strong><h3>'+item.lead+'</h3><p>'+item.why+'</p><dl><dt>五晚落脚</dt><dd>'+days.slice(0,5).map(x=>x.stay).join(' → ')+'</dd><dt>1 月 3 日温泉</dt><dd>'+days[3].stay+'</dd><dt>奥莱</dt><dd>'+item.shop+'</dd><dt>主要变数</dt><dd>'+item.risk+'</dd></dl><button class="solid" onclick="openLine('+i+')">'+icon('map')+'查看 '+abc[i]+' 线</button></article>'
  }).join('')
  return '<div class="row intro"><div><h2>六天，四种走法</h2><p>看富士山选 D，避开山路选 A。B 看太平洋，C 走火山岩海岸。</p></div><button class="outline" onclick="toggleB()">'+icon(shopping?'ship':'shopping-bag')+(shopping?'B 换成渡轮版':'B 换成购物版')+'</button></div><div class="compare overview">'+list+'</div><h3>每日驾驶估算 · 小时</h3><table><thead><tr><th>日期</th>'+data.map((_,i)=>'<th style="color:'+colors[i]+'">'+abc[i]+(i===1?(shopping?' 购物':' 渡轮'):'')+'</th>').join('')+'</tr></thead><tbody>'+dates.map((date,j)=>'<tr><th>'+date.slice(0,5)+'</th>'+data.map(row=>'<td>'+row[j].drive+'</td>').join('')+'</tr>').join('')+'</tbody></table><p class="muted">不含停车、候船、乘船、电车和游览时间。跨年车流、降雪与管制可能显著延长车程。</p>'
@@ -89,15 +134,15 @@ function drawOverviewControls(){
  $('mall').hidden=summaryMode
  $('overviewBtn').setAttribute('aria-pressed',summaryMode)
  $('compare').setAttribute('aria-pressed',compare)
- $('posterBtn').innerHTML=icon('image')+'D 线长图'
+ $('posterBtn').innerHTML=icon('image')+'原 D 线长图'
 }
 function dailyMap(d,color){
  const adjusted=(r===1&&shopping)||r===2
  const branch=r===3?(+option[3]+2*option[4]):0
- const map=adjusted?maps[r].split('<polyline')[0]+'</svg>':branch?maps[r].slice(0,mapStart)+mapTail[branch-1]:maps[r]
+ const map=r===3&&fuji?scenicMap():adjusted?maps[r].split('<polyline')[0]+'</svg>':branch?maps[r].slice(0,mapStart)+mapTail[branch-1]:maps[r]
  const outline=adjusted?'<polyline fill="none" stroke="'+color+'" opacity=".48" stroke-width="5" points="'+data[r].flatMap(x=>x.coords).join(' ')+'"/>'+data[r].filter((x,i,row)=>!i||x.stay!==row[i-1].stay).map(x=>'<text fill="#143536" font-size="25" x="'+(x.coords.at(-1)[0]+10)+'" y="'+(x.coords.at(-1)[1]-10)+'">'+x.stay.replace('还车','')+'</text>').join(''):''
  const label=d.marker&&r!==0?'<text fill="#903419" stroke="white" stroke-width="5" paint-order="stroke" font-size="28" font-weight="bold" x="'+(d.marker[0]+10)+'" y="'+(d.marker[1]-12)+'">'+(r===2?'御殿场':'木更津')+'奥莱</text>':''
- const rail=r===3&&k===1?'<polyline fill="none" points="'+d.coords.slice(6,12).join(' ')+'" stroke="#147481" stroke-width="9" stroke-dasharray="8 5"/>':''
+ const rail=r===3&&!fuji&&k===1?'<polyline fill="none" points="'+d.coords.slice(6,12).join(' ')+'" stroke="#147481" stroke-width="9" stroke-dasharray="8 5"/>':''
  const leg='<polyline id="leg" points="'+d.coords.join(' ')+'" stroke="'+color+'" fill="none" stroke-width="7" stroke-linejoin="round"/>'+rail+'<circle id="car" r="12" fill="'+color+'" stroke="white" stroke-width="5"/>'
  return map.replace('</svg>',outline+label+leg+'</svg>')
 }
@@ -114,17 +159,17 @@ function compareDays(){
 }
 
 
-let shopping=location.hash.endsWith('-shop')||(!location.hash&&getShop())
+let shopping=location.hash.includes('-shop')||(!location.hash&&getShop())
 function getShop(){try{return localStorage.getItem('coast2Shop')==='1'}catch{return false}}
 function chooseShop(v){stop();shopping=v;put('Shop',v?'1':'0');compare=false;r=1;k=3;draw()}
-function shopDay(){stop();compare=false;if(r===1)return chooseShop(true);k=r===0?4:2;draw()}
+function shopDay(){stop();compare=false;if(r===1)return chooseShop(true);k=r===0||r===3&&fuji?4:2;draw()}
 function guide(d){return '<h3>中文看点</h3><p>'+d.read+'</p><div class="links">'+d.more.map(([t,u])=>link(u,t)).join('')+'</div><details><summary style="cursor:pointer;padding:12px 0">原始资料与图片出处</summary><div class="links">'+link(d.raw,'资料原文')+link(original[d.photo],'主图出处')+link(original[d.extra],'配图出处')+'</div></details>'}
 function credit(id){return [2000,2001,2002].includes(id)||links[id].includes('translate.google')?' · 机翻':' · 中文'}
 
 const $=id=>document.getElementById(id),abc='ABCD',icon=n=>'<i data-lucide="'+n+'"></i>'
 const get=k=>{try{return localStorage.getItem('coast2'+k)}catch{return null}}
 const put=(k,v)=>{try{localStorage.setItem('coast2'+k,v)}catch{toast('当前浏览器无法保存')}}
-const dayHash=/^#([ABCD])([1-6])(-shop|-oshino-rope|-oshino|-rope)?$/
+const dayHash=/^#([ABCD])([1-6])(-fuji|-shop|-oshino-rope|-oshino|-rope)?$/
 let hash=location.hash.match(dayHash),r=abc.indexOf(hash?.[1]||get('fav')||'D'),k=hash?+hash[2]-1:[4,3,2,3][r],compare=false,timer,msg
 function toast(t){$('toast').textContent=t;clearTimeout(msg);msg=setTimeout(()=>$('toast').textContent='',3000)}
 const link=(url,t,c='')=>'<a rel="noreferrer" target="_blank" class="'+c+'" href="'+url+'">'+t+icon('external-link')+'</a>'
@@ -132,12 +177,18 @@ function photo(id,label){return '<img class="photo" src="'+images[id]+'" alt="'+
 function controls(){ drawOverviewControls();$('play').innerHTML=icon(timer?'pause':'play')+(timer?'暂停':'六日巡游');$('compare').innerHTML=icon(compare?'map':'columns-3')+(compare?'返回地图':'同日对比');lucide.createIcons() }
 function draw(){
  data[1]=shopping?alt:byBoat
- for(const day of [3,4])data[3][day]=option[day]?switches[day]:standardD[day]
- $('mall').innerHTML='<button class="accent" onclick="shopDay()">'+icon('shopping-bag')+['1.04 木更津奥莱','1.03 木更津奥莱','1.02 御殿场奥莱','1.02 御殿场奥莱'][r]+'</button>'+(r===1?'<button class="outline" onclick="chooseShop(!shopping)">'+icon(shopping?'ship':'car')+(shopping?'改坐渡轮':'改走购物线')+'</button>':'<small>1.03 唯一温泉日</small>')
+ data[3]=fuji?scenic:standardD.slice()
+ names[3]=fuji?'富士山与御殿场':'富士山与箱根'
+ shortNames[3]=fuji?'富士优先':'富士箱根'
+ $('styleD').hidden=r!==3&&!summaryMode
+ $('styleD').innerHTML='<button onclick="chooseFuji(true)" aria-pressed="'+fuji+'">D · 富士山连住</button><button onclick="chooseFuji(false)" aria-pressed="'+!fuji+'">D · 镰仓与箱根</button>'
+ $('posterBtn').hidden=fuji
+ if(!fuji)for(const day of [3,4])data[3][day]=option[day]?switches[day]:standardD[day]
+ $('mall').innerHTML='<button class="accent" onclick="shopDay()">'+icon('shopping-bag')+['1.04 木更津奥莱','1.03 木更津奥莱','1.02 御殿场奥莱',fuji?'1.04 御殿场奥莱':'1.02 御殿场奥莱'][r]+'</button>'+(r===1?'<button class="outline" onclick="chooseShop(!shopping)">'+icon(shopping?'ship':'car')+(shopping?'改坐渡轮':'改走购物线')+'</button>':'<small>1.03 唯一温泉日</small>')
  $('lineName').textContent=summaryMode?'四线总览':abc[r]+' · '+names[r]+(r===1?(shopping?' · 购物版':' · 渡轮版'):'')
  const d=data[r][k],color=colors[r],fav=get('fav')
  document.documentElement.style.setProperty('--c',color)
- try{history.replaceState(null,'',summaryMode?'#routes'+(shopping?'-shop':''):'#'+abc[r]+(k+1)+(r===1&&shopping?'-shop':r===3?branchHash():''))}catch{}
+ try{history.replaceState(null,'',summaryMode?'#routes'+(shopping?'-shop':'')+(fuji?'-fuji':'-classic'):'#'+abc[r]+(k+1)+(r===1&&shopping?'-shop':r===3?fuji?'-fuji':branchHash():''))}catch{}
  $('cover').style.backgroundPosition=({3014:'center 31%',3025:'center 52%',3015:'center 40%',3050:'center 54%'})[d.photo]||'center 55%'
  $('cover').style.backgroundImage='linear-gradient(0deg,#061d28dc,transparent 78%),linear-gradient(180deg,#081e3266,transparent 34%),url('+images[d.photo]+')'
  $('head').innerHTML='<b>2026.12.31 / 2027.01.05　 ·　DAY 0'+(k+1)+'</b><h1>'+d.title+'</h1><div class="row"><p>'+d.desc+'</p>'+link(links[d.photo],d.caption+credit(d.photo))+'</div>'
@@ -164,12 +215,12 @@ $('compare').onclick=()=>{stop();compare=!compare;draw()}
 $('play').onclick=()=>{if(timer){stop();controls();return}compare=false;k=0;timer=setInterval(()=>{if(++k===5)stop();draw()},4300);draw()}
 $('fav').onclick=()=>{put('fav',get('fav')===abc[r]?'':abc[r]);draw()}
 $('share').onclick=async()=>{stop();controls();const d=data[r][k],text=[names[r],dates[k],d.title,d.desc,d.am,d.pm,d.tip,d.read,d.port||'',d.url,location.protocol==='https:'?location.href:''].filter(Boolean).join('\n');try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('已复制当天行程与导航')}}catch(e){if(e.name!=='AbortError')prompt('复制行程',text)}}
-;['1 月 3 日温泉宿：单人入住、晚餐时间、停车','租车：驾照与 IDP、保险、车渡许可、成田还车门店','跨年停车、元旦营业及湘南交通管制','出发当天：风浪、船班或道路限制、返程航班','D 线：确认冬季胎、防滑链及山路状况，核对箱根驿传管制'].forEach((t,i)=>{let l=document.createElement('label');l.innerHTML='<input type="checkbox"> '+t;l.firstChild.checked=get(i)==='1';l.firstChild.onchange=e=>put(i,e.target.checked?'1':'0');$('checks').append(l)})
+;['1 月 3 日温泉：住宿或日归、晚餐时间、停车','租车：驾照与 IDP、保险、车渡许可、成田还车门店','跨年停车、元旦营业及湘南交通管制','出发当天：风浪、船班或道路限制、返程航班','D 线：确认冬季胎、防滑链及山路状况，核对箱根驿传管制'].forEach((t,i)=>{let l=document.createElement('label');l.innerHTML='<input type="checkbox"> '+t;l.firstChild.checked=get(i)==='1';l.firstChild.onchange=e=>put(i,e.target.checked?'1':'0');$('checks').append(l)})
 window.addEventListener('hashchange',()=>{
- if(location.hash.startsWith('#routes')){stop();summaryMode=true;shopping=location.hash.endsWith('-shop');draw();return}
+ if(location.hash.startsWith('#routes')){stop();summaryMode=true;fuji=wantsFuji();shopping=location.hash.includes('-shop');draw();return}
  const target=location.hash.match(dayHash)
  if(!target)return
- if(target[1]==='D')option=readBranch()
+ if(target[1]==='D'){fuji=location.hash.endsWith('-fuji');option=readBranch()}
  if(target[1]==='B')shopping=target[3]==='-shop'
  compare=false
  select(abc.indexOf(target[1]),Number(target[2])-1)
