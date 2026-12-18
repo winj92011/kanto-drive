@@ -283,6 +283,8 @@ function drawArt(){
  $('cover').style.backgroundImage='linear-gradient(0deg,#061d28e8,transparent 82%),url('+images[summaryMode?3014:d.photo]+')'
  $('head').innerHTML=summaryMode?'<b>2026.12.31 / 2027.01.05</b><h1>富士五湖与箱根双馆</h1><p>六天五晚 · 御殿场温泉 · POLA 与成川</p>':'<b>'+dates[k]+'　/　DAY 0'+(k+1)+'</b><h1>'+d.title+'</h1><div class="row"><p>'+d.desc+'</p>'+link(links[d.photo],d.caption+credit(d.photo))+'</div>'
  $('mall').innerHTML='<button class="accent" onclick="select(4,3)">'+icon('shopping-bag')+'1.03 奥莱与温泉</button><button class="accent" onclick="select(4,4)">'+icon('landmark')+'1.04 箱根双馆</button>'
+ $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'三日选餐</button>'
+ $('mealGuide').onclick=()=>location.href='food/index.html'
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
