@@ -9,8 +9,8 @@
 <nav><div class="wrap" id="tabs"></div></nav>
 <main><div id="intro">正在看朋友的选择，未覆盖本机清单。<button id="use">采用这份</button><button id="back">看我的</button></div>
 <h2>元旦起，三晚在酒店吃</h2>
-<p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。只限登记住客进入别墅，朋友参加须先获酒店同意。次日早餐 07:30–09:00 送到房间。</p>
-<p class="note">2 日 · 富士山花园酒店自助晚餐为先。3 日 · HOTEL CLAD 公共温泉后吃酒店自助，不订私汤。三晚各含一人餐，第二位未确认。</p>
+<p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两位成人同住询价，入住前须完成两人登记。次日早餐 07:30–09:00 送到房间。</p>
+<p class="note">2 日 · 富士山花园酒店自助晚餐为先。3 日 · HOTEL CLAD 公共温泉后吃酒店自助，不订私汤。三晚均计划两人同住一间，已问双人早晚餐差价，目前只确认一人。</p>
 <p class="note">下方是 2–4 日的午晚餐。外食标价为日元 / 人，选择不代表已订。<a href="#343432">查看本次安排</a></p>
 <div id="lists"></div>
 <p class="note">如住宿含晚餐，外出前先告知酒店，餐费不一定能退。4 日晚餐按外食安排。饮酒请打车。</p>
@@ -212,7 +212,7 @@ const valid=s=>/^[0-3][0-4][0-3][0-4][0-3]{2}$/.test(s),read=()=>{try{return loc
 let shared=valid(location.hash.slice(1)),picks=[...(shared?location.hash.slice(1):valid(read())?read():'343432')].map(Number)
 function go(j){$('#s'+j).scrollIntoView({behavior:'smooth'})}
 dates.forEach((d,i)=>$('#tabs').insertAdjacentHTML('beforeend','<button onclick="go('+2*i+')">1 月 '+(i+2)+' 日<small>'+d+'</small></button>'))
-const hotelMeals={1:['富士山花园酒店 · 晚餐自助','常规 18:00–21:00，20:30 最后入场。先问能否加一位非住客。若改吃和み，需要提前约；临时换店可优先问庄ヤ。次晨早餐 07:00–09:00，08:30 截止入场。'],3:['HOTEL CLAD · 新年自助','15:00 入住，泡木之花之汤公共大浴场。自助餐仅限含餐住客，不现场加餐。若两人外出，首选魚啓。次晨含一人早餐。']}
+const hotelMeals={1:['富士山花园酒店 · 晚餐自助','常规 18:00–21:00，20:30 最后入场。双人含餐价格待酒店确认。若改吃和み，需要提前约；临时换店可优先问庄ヤ。次晨早餐 07:00–09:00，08:30 截止入场。'],3:['HOTEL CLAD · 新年自助','15:00 入住，泡木之花之汤公共大浴场。自助餐仅限含餐住客，不现场加餐。若两人外出，首选魚啓。次晨含一人早餐。']}
 for(let j=0;j<6;j++){
  let cards=data.slice(j*3,j*3+3).map((v,k)=>{
  let i=j*3+k
@@ -254,7 +254,7 @@ $('#summary').onclick=()=>{
  return label(j)+' '+code(i)+' '+v.n+' · '+v.d
  })
  $('#budget').textContent='外食两人约 ¥'+(2*lo).toLocaleString()+' 至 ¥'+(2*hi).toLocaleString()+'（不含酒店加餐）'
- $('textarea').value=['关东食帖 · 2027 年 1 月（意向）','1日晚餐 TOKI 鸡肉寿喜烧（含一人）',...lines].join('\n')
+ $('textarea').value=['关东食帖 · 2027 年 1 月（三晚双人同住待确认）','1日晚餐 TOKI 鸡肉寿喜烧（含一人）',...lines].join('\n')
  $('#msg').textContent='';$('#box').showModal()
 }
 $('#close').onclick=()=>$('#box').close()

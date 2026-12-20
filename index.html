@@ -289,7 +289,7 @@ function drawArt(){
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  const meals=['台场希尔顿 · 樱寿司吧台，19:30 两人已订，现场结算。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','八十八汤豆腐 → 四十八漁場海鲜寿喜烧，两家待定。新餐位确认前保留凯悦。','早餐自理，留足加油、还车及接驳时间。']
- $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日午晚餐待确认。':meals[k])+'<br><small>三晚含餐均仅一人份，同行者用餐另安排。</small> <a style="color:#125847" href="food/index.html#343432">查看菜单与备选 ›</a></div>')
+ $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日午晚餐待确认。':meals[k])+'<br><small>1–3 日计划两人同住，现仅确认一人含早晚餐，第二人待酒店报价。</small> <a style="color:#125847" href="food/index.html#343432">查看菜单与备选 ›</a></div>')
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
 }
