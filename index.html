@@ -40,7 +40,7 @@ body:has(dialog[open]){overflow:hidden}summary{padding-block:12px;cursor:pointer
 <footer><a href="#E">返回 E 线 · 富士五湖与箱根双馆</a><small>FIELD NOTES / 选线建议</small><h2>沿海自驾选 D，慢慢逛街选 A。</h2><p>D 线首选沼津连住，御殿场看山、购物、泡汤放在同一天。更喜欢湖景就换河口湖版。想搭海边电车就换镰仓与箱根版。若雪况不适合进山，优先考虑 A；B 适合看日出，C 适合走熔岩海岸。选好天气备选后，再核对住宿取消期限。四条线都只在 1 月 3 日泡汤。</p>
 <p>按每晚人民币 2,000 元以内筛单人房，优先锁定可取消的温泉宿，核对一泊二食与最晚到店时间。跨年看夜景，不把花火当作确定节目。图为沿线参考，地图连线不代表实际道路。</p>
 <details class="sources"><summary>富士箱根实景图署名与许可</summary><div id="attributions"></div></details><h3>出发前核对</h3><div id="checks"></div><small>规划参考，非预订凭证。勾选和首选路线仅保存在当前浏览器，不随摘要分享。</small></footer>
-<footer class="artFoot"><h3>E 线 · 冬季自驾</h3><p>全程只在 1 月 3 日泡汤。出发前确认冬季胎、防滑链、封路与停车条件。车程不含游览和假日堵车；地图为路线示意，站点按实际住宿调整。未预订。</p><a href="#routes-classic">历史方案 A 至 D</a><details class="sources"><summary>实景图署名与许可</summary><div id="artCredits"></div></details></footer>
+<footer class="artFoot"><h3>E 线 · 冬季自驾</h3><p>全程只在 1 月 3 日泡汤。出发前确认冬季胎、防滑链、封路与停车条件。车程不含游览和假日堵车；地图为路线示意，站点按实际住宿调整。预订以确认邮件为准。</p><a href="#routes-classic">历史方案 A 至 D</a><details class="sources"><summary>实景图署名与许可</summary><div id="artCredits"></div></details></footer>
 <dialog id="posterDialog" aria-label="D 线手机总图"><div class="row"><a id="posterDownload" download="Kanto-D.jpg"><i data-lucide="download"></i>保存长图</a><button onclick="$('posterDialog').close()" aria-label="关闭长图"><i data-lucide="x"></i></button></div><img id="posterImage" alt="从镰仓到富士山，六日路线图"></dialog>
 <div id="toast" role="status"></div>
 <script>/**
@@ -200,7 +200,7 @@ function dailyMap(d,color){
  const map=r===4?artMap():r===3&&fuji?scenicMap():adjusted?maps[r].split('<polyline')[0]+'</svg>':branch?maps[r].slice(0,mapStart)+mapTail[branch-1]:maps[r]
  const outline=adjusted?'<polyline fill="none" stroke="'+color+'" opacity=".48" stroke-width="5" points="'+data[r].flatMap(x=>x.coords).join(' ')+'"/>'+data[r].filter((x,i,row)=>!i||x.stay!==row[i-1].stay).map(x=>'<text fill="#143536" font-size="25" x="'+(x.coords.at(-1)[0]+10)+'" y="'+(x.coords.at(-1)[1]-10)+'">'+x.stay.replace('还车','')+'</text>').join(''):''
  const label=d.marker&&r!==0?'<text fill="#903419" stroke="white" stroke-width="5" paint-order="stroke" font-size="28" font-weight="bold" x="'+(d.marker[0]+10)+'" y="'+(d.marker[1]-12)+'">'+(r===2?'御殿场':'木更津')+'奥莱</text>':''
- const rail=r===3&&!fuji&&k===1?'<polyline fill="none" points="'+d.coords.slice(6,12).join(' ')+'" stroke="#147481" stroke-width="9" stroke-dasharray="8 5"/>':''
+ const rail=d.rail?'<polyline fill="none" points="'+d.rail.join(' ')+'" stroke="#af4726" stroke-width="7" stroke-dasharray="8 5"/>':r===3&&!fuji&&k===1?'<polyline fill="none" points="'+d.coords.slice(6,12).join(' ')+'" stroke="#147481" stroke-width="9" stroke-dasharray="8 5"/>':''
  const leg='<polyline id="leg" points="'+d.coords.join(' ')+'" stroke="'+color+'" fill="none" stroke-width="7" stroke-linejoin="round"/>'+rail+'<circle id="car" r="12" fill="'+color+'" stroke="white" stroke-width="5"/>'
  return map.replace('</svg>',outline+label+leg+'</svg>')
 }
@@ -240,9 +240,28 @@ for(const p of [{"id":3307,"artist":"Charlie fong","license":"CC BY-SA 4.0","lin
  images[p.id]='ef'+p.id+'.jpg';rights[p.id]=p;original[p.id]=p.url
  links[p.id]=p.id===3309?scenic[2].source:translated(p.id===3301?monet:gallery+'lounge/index.html')
 }
+const foxSchedule='https://kitsune.tokyo-oji.jp/archives/137/'
+const mets='JR東日本ホテルメッツ 赤羽', akabane=[644,139]
+images[3310]='https://www.gotokyo.org/en/spot/ev107/images/ev041_gd10153_main.webp'
+links[3310]=original[3310]='https://www.gotokyo.org/cn/spot/ev107/index.html'
+images[3311]='https://www.gotokyo.org/shared/images/pages/destinations/northern-tokyo/akabane/images/89_0160_4.jpg'
+links[3311]=original[3311]='https://www.gotokyo.org/cn/destinations/northern-tokyo/akabane/index.html'
 const artDays=[
- standardD[0],
- {...scenic[1],desc:'有明 → 东京塔 → 中央道 → 河口湖',read:'晚餐在 TOKI 房内吃鸡肉寿喜烧。20:00 前入住，次日 07:30–09:00 客房早餐。'},
+ {date:dates[0],stay:'赤羽',drive:'1.5–2',title:'王子狐狸行列，提灯迎新年',desc:'成田 → 赤羽入住 → JR 王子站 → 狐狸行列 → 赤羽',
+ photo:3310,caption:'王子狐狸行列 · 往届实景',extra:3311,alt:'赤羽 · 居酒屋街',
+ am:'15:00 成田 NICONICO 取车，先开到赤羽。预计 18:00 入住 JR-East Hotel Mets 赤羽，禁烟大床房已订，含双早。合作停车场 Beans 赤羽先到先停，24 小时 1,500 日元，带停车券到前台结算。',
+ pm:'18:30 在赤羽吃晚餐，约 21:00 乘 JR 京滨东北线两站到王子北口。若选王子晚餐，提前乘车，19:00 开餐。逛王子站前公园的狐狸村，狐妆可到北口东横 INN 一楼现场询问，服务至 23:30。',
+ tip:'22:15 在北とぴあ附近找沿街观赏点。23:00 装束稻荷神社前开桶，随后部分区域限行。正式参列报名已结束，沿街观看，不跟队挤入起点。',
+ read:'00:00 倒数后，提灯队伍从装束稻荷神社走向王子稻荷神社，预计 01:30 结束。看完队伍即可返程，乘 JR 往大宫方向回赤羽，等车太久就打车。车留在酒店附近过夜。',
+ coords:[[1020,164],[900,135],[777,148],akabane],rail:[akabane,[667,182]],
+ url:driveTo('ニコニコレンタカー 成田空港店','Parking in ビーンズ赤羽'),nav:'自驾至赤羽停车场',
+ source:translated(foxSchedule),label:'游行时间与地图 · 机翻',raw:foxSchedule,
+ more:[['赤羽到王子 · JR','https://www.google.com/maps/dir/?api=1&hl=zh-CN&origin=赤羽駅&destination=王子駅&travelmode=transit'],['王子北口到观赏点','https://www.google.com/maps/dir/?api=1&hl=zh-CN&origin=王子駅北口&destination=北とぴあ&travelmode=walking'],['酒店与停车 · 机翻',translated('https://www.hotelmets.jp/akabane/access.html')]]},
+ {...scenic[1],title:'从赤羽出发，开往富士山',desc:'赤羽 → 东京塔 → 中央道 → 河口湖',
+ am:'09:30 在赤羽 Mets 吃早餐，11:00 前退房取车。视路况车览东京塔，拥堵就直接走中央道。',
+ pm:'下午到河口湖，日落前沿湖散步。天黑前优先去 Fuji Gran Villa TOKI 办入住。',
+ coords:[akabane,...scenic[1].coords.slice(1)],url:driveTo(mets,'Fuji Gran Villa TOKI','東京タワー'),more:[['直接去 TOKI',driveTo(mets,'Fuji Gran Villa TOKI')],road],
+ read:'晚餐在 TOKI 房内吃鸡肉寿喜烧。20:00 前入住，次日 07:30–09:00 客房早餐。'},
  {...scenic[2],title:'从西湖的森林到山中湖',desc:'河口湖 → 西湖 → 精进湖 → 本栖湖 → 山中湖',stay:'山中湖',drive:'2.5–3.5',
  photo:3309,caption:'精进湖 · 一月的富士山',extra:3025,alt:'山中湖 · 黄昏',
  am:'早餐后沿西湖北岸往根场滨，精进湖他手合滨留 45 分钟。约 11:15 往河口湖折返，12:00 到山麓園吃围炉烧，双人现场候位。',
@@ -269,7 +288,7 @@ const artDays=[
  standardD[5]
 ]
 function artMap(){
- const marks=[[1020,164,'成田',0,-24],[691,255,'有明',-48,42],[742,255,'舞滨',60,42],[152,349,'河口湖',28,-32],[60,355,'西湖 · 精进湖',65,-115],[43,372,'本栖湖',24,51],[191,394,'山中湖',64,36],[239,476,'御殿场',-76,14],[281,505,'POLA',120,66],[276,546,'成川美术馆',30,97]]
+ const marks=[[1020,164,'成田',0,-24],[644,139,'赤羽',-42,-22],[667,182,'王子',60,9],[742,255,'舞滨',60,42],[152,349,'河口湖',28,-32],[60,355,'西湖 · 精进湖',65,-115],[43,372,'本栖湖',24,51],[191,394,'山中湖',64,36],[239,476,'御殿场',-76,14],[281,505,'POLA',120,66],[276,546,'成川美术馆',30,97]]
  return maps[3].slice(0,mapStart)+'<text x="36" y="64" fill="#186458" font-size="33">E　富士五湖与箱根双馆</text><polyline fill="none" stroke="#78a69d" stroke-width="5" points="'+artDays.flatMap(d=>d.coords).join(' ')+'"/>'+marks.map(([x,y,s,a,b])=>'<circle r="7" cx="'+x+'" cy="'+y+'" fill="#186458"/><text font-size="27" fill="#143f40" text-anchor="middle" x="'+(x+a)+'" y="'+(y+b)+'">'+s+'</text>').join('')+'</svg>'
 }
 
@@ -285,12 +304,13 @@ function drawArt(){
  $('head').innerHTML=summaryMode?'<b>2026.12.31 / 2027.01.05</b><h1>富士五湖与箱根双馆</h1><p>六天五晚 · 御殿场温泉 · POLA 与成川</p>':'<b>'+dates[k]+'　/　DAY 0'+(k+1)+'</b><h1>'+d.title+'</h1><div class="row"><p>'+d.desc+'</p>'+link(links[d.photo],d.caption+credit(d.photo))+'</div>'
  $('mall').innerHTML='<button class="accent" onclick="select(4,3)">'+icon('shopping-bag')+'1.03 奥莱与温泉</button><button class="accent" onclick="select(4,4)">'+icon('landmark')+'1.04 箱根双馆</button>'
  $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'用餐与备选</button>'
- $('mealGuide').onclick=()=>location.href='food/index.html#343432'
+ $('mealGuide').onclick=()=>location.href=!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html#343432'
  if(summaryMode||k===0)$('mall').insertAdjacentHTML('afterbegin','<button class="accent" onclick="location.href=\'food/index.html?eve=1\'">'+icon('utensils')+'12.31 跨年晚餐三选一</button>')
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
- const meals=['台场希尔顿 · 樱寿司吧台，19:30 两人已订，现场结算。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
- $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日两人已订：11:30 箱根八十八，19:00 新浦安四十八漁場。':meals[k])+'<br><small>五晚均计划两人同住，第二人待酒店确认。1–3 日仅确认一人含早晚餐。</small> <a style="color:#125847" href="food/index.html#343432">查看菜单与备选 ›</a></div>')
+ if(!summaryMode&&d.rail)$('body').querySelector('.map + .row small').textContent='实线自驾 · 虚线 JR 往返'
+ const meals=['狐狸行列前晚餐待选：赤羽炉端烧、Hotaru 寿司或王子魚星。原有明酒店和希尔顿寿司仅作备选，尚未取消。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
+ $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'12.31 赤羽 Mets 已订双早，晚餐待选，午夜看王子狐狸行列。1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日两人已订：11:30 箱根八十八，19:00 新浦安四十八漁場。':meals[k])+'<br><small>首晚已确认两人。1–3 日仅确认一人含早晚餐。</small> <a style="color:#125847" href="'+(!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html#343432')+'">查看菜单与备选 ›</a></div>')
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
 }
