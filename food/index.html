@@ -271,15 +271,23 @@ if(new URLSearchParams(location.search).has('eve')){
  $('nav').remove()
  $('#eveLink').remove()
  const options=[
-  ['赤羽 · 別邸 ろば炭魚','炭烤赤鯥与鳗鱼','17,600','围炉慢烤整鱼，配上热腾腾的关东煮。想尝冬天的日本风味，可以考虑这家。','12 月 31 日中文平台不可选。日文平台只能申请，需店家回复，海外号码待核。','003624746','60/87/P049436087'],
-  ['赤羽 · スシとおでん ほたる','赤醋寿司与关东煮','15,000','金目鲷握寿司、松露金枪鱼搭配高汤关东煮。想吃寿司又喜欢热闹酒场，选这里。','此前查到 18:00，入住后时间紧。订座平台未接受新加坡号码，中国号码未验证。','003784069','19/31/P044231931'],
+  ['赤羽 · ホルモン焼肉 縁 赤羽店','壶渍烤肉与牛杂','8,960（税前）','赤羽站东口步行 2 分钟。推荐缘得套餐，13 道菜配两小时畅饮，每人 4,480 日元未税。主打内脏，介意的话可以只订座。','19:00 两人可订。入住后最从容，约 21:00 吃完再乘 JR 两站到王子。','000683967','75/63/P018767563'],
+  ['王子 · やきとん筑前屋 王子店','炭烤猪肉串与下酒菜','4,000–6,000（估算）','日式大众酒场，招牌是猪肉和内脏串烧。建议只订座、现场点菜。另有每人 1,650 日元的两小时畅饮，不含餐。','19:00 两人可订。JR 王子站北口步行约 8 分钟，除夕 22:00 闭店。餐后直接逛狐狸村。','001134009','00/49/P042180049'],
   ['王子 · 魚星 北口店','松叶蟹海鲜锅与铁板牛肋排','11,000','先乘 JR 到王子，吃完步行去狐狸村。18:30 四档套餐均含两小时畅饮，中文平台支持 +65 和 +86。','19:00 官网仅订座，海外号码待核；19:30 未查到余位。','000029334','71/17/P051697117']
  ]
- $('main').innerHTML='<a href="index.html#343432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><div class="grid"></div><p class="note">双人参考价为日元，不含可能的平台费用。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
+ $('main').innerHTML='<a href="index.html#343432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><p style="margin-bottom:16px">想晚一点吃，选 A 或 B；想吃海鲜锅，选 C。三家中文订位页均提供 +65 和 +86。</p><div class="grid"></div><p class="note">双人参考价为日元，不含可能的平台费用。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
  $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice" aria-live="polite"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly aria-label="分享链接" style="width:100%"></div>'
  options.forEach(([name,dish,total,desc,status,id,img],i)=>{
   const url='https://www.hotpepper.jp/strJ'+id+'/'
-  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['需申请','18:00','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
+  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['19:00 · 离酒店近','19:00 · 王子街头','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
+  if(i<2){
+   const link=document.createElement('a')
+   link.href='https://tabelog.com/cn/booking/form_course/new?member=2&rcd='+['13043770','13188746'][i]+'&visit_date=20261231&visit_time=1900'
+   link.textContent='中文订位页 · 19:00 双人'
+   link.target='_blank'
+   link.rel='noopener'
+   $('.grid').lastElementChild.querySelector('.row').before(link)
+  }
  })
  const plans=[
   ['海鲜盐汤锅与五种刺身',5000],
@@ -315,16 +323,17 @@ if(new URLSearchParams(location.search).has('eve')){
    button.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
    button.onclick=()=>choose(i===j?-1:j)
   })
-  history.replaceState(null,'',location.pathname+'?eve=1'+(i<0?'':'#'+'ABC'[i]+(i===2?'-'+plan.value:'')))
-  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+ (i===2&&plan.value==='4'?' · 19:00 单点':' · ¥'+options[i][2])
+  history.replaceState(null,'',location.pathname+'?eve=1&v=3'+(i<0?'':'#'+'ABC'[i]+(i===2?'-'+plan.value:'-19')))
+  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+ (i===2&&plan.value==='4'?' · 19:00 单点':' · ¥'+options[i][2].split('（')[0]+[' 未税',' 估',''][i])
   $('#share').disabled=i<0
   $('#share').textContent='复制选择链接'
   $('footer input').hidden=true
  }
- const saved=/^#([ABC])(?:-([0-4]))?$/.exec(location.hash)
- plan.value=saved?.[2]??'1'
+ const saved=/^#([ABC])(?:-([0-4]|19))?$/.exec(location.hash)
+ const valid=saved&&(saved[1]==='C'?saved[2]!=='19':saved[2]==='19')
+ plan.value=valid&&saved[1]==='C'?(saved[2]??'1'):'1'
  updatePlan()
- choose(saved?'ABC'.indexOf(saved[1]):-1)
+ choose(valid?'ABC'.indexOf(saved[1]):-1)
  $('#share').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
   catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
