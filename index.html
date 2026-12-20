@@ -242,24 +242,25 @@ for(const p of [{"id":3307,"artist":"Charlie fong","license":"CC BY-SA 4.0","lin
 }
 const artDays=[
  standardD[0],
- {...scenic[1],desc:'有明 → 东京塔 → 中央道 → 河口湖',read:'选步行就能到湖边、有停车位的酒店。今晚住河口湖，明晚换到山中湖。导航用河口湖站代表镇区。'},
+ {...scenic[1],desc:'有明 → 东京塔 → 中央道 → 河口湖',read:'晚餐在 TOKI 房内吃鸡肉寿喜烧。20:00 前入住，次日 07:30–09:00 客房早餐。'},
  {...scenic[2],title:'从西湖的森林到山中湖',desc:'河口湖 → 西湖 → 精进湖 → 本栖湖 → 山中湖',stay:'山中湖',drive:'2.5–3.5',
  photo:3309,caption:'精进湖 · 一月的富士山',extra:3025,alt:'山中湖 · 黄昏',
- am:'08:30 出发，沿西湖北岸往根场滨开。精进湖他手合滨留 45 分钟，看大室山与富士山重叠的「子抱富士」。午餐在沿线解决。',
- pm:'天气好再去本栖湖北岸，看旧千元钞票上的富士山。只在湖岸观景，不安排登山。13:30 左右向东折返，争取天亮时到山中湖入住。',
- tip:'中午已经起雾或车流慢，就从精进湖直接去山中湖。遇结冰、封路不绕行林道。只用正式停车区，不把车开下湖滩。',
+ am:'早餐后沿西湖北岸往根场滨，精进湖他手合滨留 45 分钟。约 11:15 往河口湖折返，12:00 到山麓園吃围炉烧，双人现场候位。',
+ pm:'本栖湖只在午餐前有余量时加。午餐后往山中湖，傍晚在富士山花园酒店吃晚餐，入住时确认开餐时间和人数。',
+ tip:'车流慢就跳过本栖湖。若留在精进湖，午餐改吃ことぶき。晚餐备选和み须提前预约，临时可先问庄ヤ。',
  read:'五湖不必逐一停靠。西湖看森林，精进湖看山形，本栖湖看水色，山中湖留给次晨。导航以长池亲水公园代表山中湖，按实际酒店调整。',
  url:driveTo(lake,'本栖湖 千円札 富士山 展望地','西湖 根場浜|精進湖 他手合浜'),nav:'西湖至本栖湖',raw:lakesGuide,source:scenic[2].source,label:'湖区指南 · 中文',
  more:[['本栖湖至山中湖',driveTo('本栖湖 千円札 富士山 展望地',yama)],['精进湖直接东返',driveTo('精進湖 他手合浜',yama)],['观景图 · 日文',lakesGuide],road],
  coords:[baseLake,[93,347],[60,355],[43,372],[67,362],[138,365],south]},
  {...coastal[3],title:'晨看富士，午后泡汤',desc:'山中湖 → 御殿场奥莱 → 木之花之汤',drive:'1–1.5',photo:3025,caption:'山中湖 · 富士山湖景',extra:3022,alt:'御殿场奥莱 · 园区街景',
  am:'天亮后在长池亲水公园看晨光。07:30 左右经东富士五湖道路去御殿场。09:00 开店后先看始祖鸟、猛犸象或 Salomon，午餐后再挑 Gucci 或 Prada。',
- read:'只在今天泡汤。HOTEL CLAD 住客可免费使用相邻的木之花之汤；若超过每晚 2,000 元预算，选附近酒店并单买假日成人票 2,200 日元。住宿尚未确认。',
+ pm:'14:30 结束购物，15:00 入住 HOTEL CLAD，之后泡木之花之汤公共大浴场，不订私汤。晚上在酒店吃自助餐。',
+ read:'午餐在奥莱 4405 区吃田むら銀かつ亭。新年自助晚餐只接待含餐住客，不能临时加人。若两人想一起吃，保留魚啓作备选。',
  url:driveTo(yama,hotel),more:[['奥莱公共停车',driveTo(yama,outlet)],...coastal[3].more.slice(1)],coords:[south,[182,429],mallPoint]},
  {date:dates[4],title:'箱根，莫奈与窗外的湖',stay:'舞滨',drive:'3.5–5',desc:'御殿场 → POLA → 芦之湖 Skyline → 成川 → 舞滨',
  photo:3301,caption:'POLA 美术馆 · 林间大厅',extra:3307,alt:'成川美术馆 · 从馆内望向芦之湖',
  am:'08:30 从御殿场出发。09:15–11:15 在 POLA 看《新的眼光：莫奈与21世纪艺术》。19 幅馆藏莫奈油画集中展出，留时间看《睡莲池》与当代作品的对照。11:30–12:30 在仙石原午餐。',
- pm:'12:45–14:00 从湖尻方向上芦之湖 Skyline，经三国峠、杓子峠往箱根峠。14:15–15:30 成川美术馆，看《箱根百景》，在全景窗前喝咖啡。15:30 去舞滨，预计 18:00–19:30 到达。',
+ pm:'11:30 八十八开门，午餐后优先直达成川美术馆。若计划 19:00 在新浦安吃海鲜锅，14:30 左右离开箱根；只在路况和时间允许时加山脊线。',
  tip:'先保两馆。午饭后若山脊有雾、结冰或管制，取消收费公路，确认普通道路通行后直达成川。若进山也不安全，直接回东京湾。',
  read:'两馆通常 09:00–17:00。POLA 特展至 2027/04/07，冬季不展出森林雾雕塑。成川本期展至 03/17，湖景取决于能见度。时间均为计划，未购票。',
  nav:'① 到 POLA',url:driveTo(hotel,pola),source:translated(monet),label:'莫奈特展 · 机翻',raw:monet,
@@ -283,10 +284,12 @@ function drawArt(){
  $('cover').style.backgroundImage='linear-gradient(0deg,#061d28e8,transparent 82%),url('+images[summaryMode?3014:d.photo]+')'
  $('head').innerHTML=summaryMode?'<b>2026.12.31 / 2027.01.05</b><h1>富士五湖与箱根双馆</h1><p>六天五晚 · 御殿场温泉 · POLA 与成川</p>':'<b>'+dates[k]+'　/　DAY 0'+(k+1)+'</b><h1>'+d.title+'</h1><div class="row"><p>'+d.desc+'</p>'+link(links[d.photo],d.caption+credit(d.photo))+'</div>'
  $('mall').innerHTML='<button class="accent" onclick="select(4,3)">'+icon('shopping-bag')+'1.03 奥莱与温泉</button><button class="accent" onclick="select(4,4)">'+icon('landmark')+'1.04 箱根双馆</button>'
- $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'三日选餐</button>'
- $('mealGuide').onclick=()=>location.href='food/index.html'
+ $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'用餐与备选</button>'
+ $('mealGuide').onclick=()=>location.href='food/index.html#343432'
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
+ const meals=['台场希尔顿 · 樱寿司吧台，19:30 两人已订，现场结算。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','八十八汤豆腐 → 四十八漁場海鲜寿喜烧，两家待定。新餐位确认前保留凯悦。','早餐自理，留足加油、还车及接驳时间。']
+ $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日午晚餐待确认。':meals[k])+'<br><small>三晚含餐均仅一人份，同行者用餐另安排。</small> <a style="color:#125847" href="food/index.html#343432">查看菜单与备选 ›</a></div>')
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
 }
