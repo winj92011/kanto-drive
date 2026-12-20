@@ -263,15 +263,15 @@ const artDays=[
  tip:'B 新春祭优先，若人多或限定面售罄，改去已确认营业的 A。若到谈合坂时就预计赶不上两家，直接吃 D，不下高速折返。',
  coords:[akabane,...scenic[1].coords.slice(1)],url:driveTo(mets,'Fuji Gran Villa TOKI','道の駅 富士吉田|長崎公園 河口湖'),more:[['B 新春祭 · 机翻',translated('https://www.fujiyoshida.net/event/index.php?p=138')],['A 牡蛎拉面导航',driveTo(mets,'麺喰処 じゃジャ旨 富士吉田')],['D 谈合坂下行导航',driveTo(mets,'EXPASA談合坂 下り')],['直接去 TOKI',driveTo(mets,'Fuji Gran Villa TOKI')],road],
  read:'屋顶看富士山，18:30 左右房内鸡肉寿喜烧，晚间私人影院。次晨看山景，吃完客房早餐再退房。'},
- {...scenic[2],title:'从西湖的森林到山中湖',desc:'河口湖 → 西湖 → 精进湖 → 本栖湖 → 山中湖',stay:'山中湖',drive:'2.5–3.5',
+ {...scenic[2],title:'从本栖湖到明神山，俯瞰富士山与山中湖',desc:'TOKI → 本栖湖 → 精进湖 → 西湖 → 明神山观景台 → 山中湖',stay:'山中湖',drive:'3–4',
  photo:3309,caption:'精进湖 · 一月的富士山',extra:3025,alt:'山中湖 · 黄昏',
- am:'早餐后沿西湖北岸往根场滨，精进湖他手合滨留 45 分钟。约 11:15 往河口湖折返，12:00 到山麓園吃围炉烧，双人现场候位。',
- pm:'本栖湖只在午餐前有余量时加。午餐后往山中湖，傍晚在富士山花园酒店吃晚餐，入住时确认开餐时间和人数。',
- tip:'车流慢就跳过本栖湖。若留在精进湖，午餐改吃ことぶき。晚餐备选和み须提前预约，临时可先问庄ヤ。',
- read:'五湖不必逐一停靠。西湖看森林，精进湖看山形，本栖湖看水色，山中湖留给次晨。导航以长池亲水公园代表山中湖，按实际酒店调整。',
- url:driveTo(lake,'本栖湖 千円札 富士山 展望地','西湖 根場浜|精進湖 他手合浜'),nav:'西湖至本栖湖',raw:lakesGuide,source:scenic[2].source,label:'湖区指南 · 中文',
- more:[['本栖湖至山中湖',driveTo('本栖湖 千円札 富士山 展望地',yama)],['精进湖直接东返',driveTo('精進湖 他手合浜',yama)],['观景图 · 日文',lakesGuide],road],
- coords:[baseLake,[93,347],[60,355],[43,372],[67,362],[138,365],south]},
+ am:'09:30 从 TOKI 出发，10:25–10:55 在本栖湖西北岸看旧千元纸币视角，不登山。11:20–11:50 精进湖他手合滨看子抱富士，12:00–13:00 湖畔午餐。',
+ pm:'13:25–13:50 西湖根场滨短停，沿北岸向东。目标 15:30 到山中湖明神山观景台，16:10 前下山，约 17:00 到富士山花园酒店。',
+ tip:'午餐后先看导航，预计到观景台晚于 15:45 就省去西湖停留。冬胎必备；遇结冰、管制、满位或低云遮山，改去长池亲水公园。',
+ read:'明神山看湖面和富士山同框，停车每 10 分钟 100 日元，无上限。长池湖岸可留到次晨。晚餐入住时确认人数与时间。',
+ url:driveTo('Fuji Gran Villa TOKI','精進湖 ことぶき','本栖湖 千円札 富士山 展望地|精進湖 他手合浜'),nav:'上午 · 本栖湖至精进湖',raw:lakesGuide,source:scenic[2].source,label:'湖区指南 · 中文',
+ more:[['下午 · 经西湖到明神山',driveTo('精進湖 ことぶき','山中湖明神山パノラマ台','西湖 根場浜')],['观景台 · 机翻',translated('https://lake-yamanakako.com/spot/10348')],['备用 · 长池湖岸',driveTo('西湖 根場浜',yama)],road],
+ coords:[baseLake,[67,362],[43,372],[60,355],[93,347],[138,365],[211,408],south]},
  {...coastal[3],title:'晨看富士，午后泡汤',desc:'山中湖 → 御殿场奥莱 → 木之花之汤',drive:'1–1.5',photo:3025,caption:'山中湖 · 富士山湖景',extra:3022,alt:'御殿场奥莱 · 园区街景',
  am:'天亮后在长池亲水公园看晨光。07:30 左右经东富士五湖道路去御殿场。09:00 开店后先看始祖鸟、猛犸象或 Salomon，午餐后再挑 Gucci 或 Prada。',
  pm:'14:30 结束购物，15:00 入住 HOTEL CLAD，之后泡木之花之汤公共大浴场，不订私汤。晚上在酒店吃自助餐。',
@@ -310,7 +310,7 @@ function drawArt(){
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  if(!summaryMode&&d.rail)$('body').querySelector('.map + .row small').textContent='实线自驾 · 虚线 JR 往返'
- const meals=['狐狸行列前晚餐待选：王子魚星 18:30 有松叶蟹海鲜锅等四档套餐，19:00 仅订座。想晚些吃，可选 19:00 赤羽烧肉缘或王子筑前屋烤串。原有明酒店和希尔顿寿司仅作备选，尚未取消。','午餐 B → A → D：首选道之驿富士吉田新春祭限定乌冬面；备选じゃジャ旨牡蛎泡沫拉面（元旦营业待核）；时间紧就在谈合坂下行吃拉面大皇。晚餐 TOKI 房内鸡肉寿喜烧，第二人餐食待确认。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
+ const meals=['狐狸行列前晚餐待选：王子魚星 18:30 有松叶蟹海鲜锅等四档套餐，19:00 仅订座。想晚些吃，可选 19:00 赤羽烧肉缘或王子筑前屋烤串。原有明酒店和希尔顿寿司仅作备选，尚未取消。','午餐 B → A → D：首选道之驿富士吉田新春祭限定乌冬面；备选じゃジャ旨牡蛎泡沫拉面（元旦营业待核）；时间紧就在谈合坂下行吃拉面大皇。晚餐 TOKI 房内鸡肉寿喜烧，第二人餐食待确认。','精进湖 ことぶき 药膳宽面（新年营业待核），若休息先在本栖湖松风吃鹿肉咖喱（出发前确认）。酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
  $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'12.31 赤羽 Mets 已订双早，晚餐待选，午夜看王子狐狸行列。1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日两人已订：11:30 箱根八十八，19:00 新浦安四十八漁場。':meals[k])+'<br><small>首晚已确认两人。1–3 日仅确认一人含早晚餐。</small> <a style="color:#125847" href="'+(!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html#343432')+'">查看菜单与备选 ›</a></div>')
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
