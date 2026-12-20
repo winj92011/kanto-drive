@@ -7,6 +7,7 @@
 </style>
 <header><div class="wrap"><a href="../#E">‹ 关东山海志　/　E 线</a><h1>沿途食帖</h1><p>2027 年 1 月 1 至 4 日　·　酒店餐与沿途和食</p></div></header>
 <nav><div class="wrap" id="tabs"></div></nav>
+<div class="wrap" style="padding:14px 0" id="eveLink"><a href="?eve=1">12.31　狐狸行列前 · 跨年晚餐三选一 ›</a></div>
 <main><div id="intro">正在看朋友的选择，未覆盖本机清单。<button id="use">采用这份</button><button id="back">看我的</button></div>
 <h2>元旦起，三晚在酒店吃</h2>
 <p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两位成人同住询价，入住前须完成两人登记。次日早餐 07:30–09:00 送到房间。</p>
@@ -263,5 +264,43 @@ async function copy(s){try{await navigator.clipboard.writeText(s);$('#msg').text
 $('#copy').onclick=()=>{const t=$('textarea');if(t.value.startsWith('http')){$('#box').close();$('#summary').click()}copy(t.value)}
 $('#url').onclick=()=>copy(location.origin+location.pathname+'#'+picks.join(''))
 function scrollTab(){let day=0;for(let i=1;i<3;i++)if($('#s'+2*i).getBoundingClientRect().top<140)day=i;[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',day===i))}
-addEventListener('scroll',scrollTab,{passive:true});scrollTab();paint()
+if(new URLSearchParams(location.search).has('eve')){
+ document.title='跨年晚餐 · 赤羽与王子'
+ document.querySelector('header h1').textContent='跨年晚餐'
+ document.querySelector('header p').textContent='2026.12.31　两人晚餐 · 王子狐狸行列前'
+ $('nav').remove()
+ $('#eveLink').remove()
+ const options=[
+  ['赤羽 · 別邸 ろば炭魚','炭烤赤鯥与鳗鱼','17,600','围炉慢烤整鱼，配上热腾腾的关东煮。想尝冬天的日本风味，首选这家。','需店家回复。建议 18:30 开餐，餐后乘 JR 两站到王子。','003624746','60/87/P049436087'],
+  ['赤羽 · スシとおでん ほたる','赤醋寿司与关东煮','15,000','金目鲷握寿司、松露金枪鱼搭配高汤关东煮。想吃寿司又喜欢热闹酒场，选这里。','需店家回复。建议 18:30 开餐，餐后乘 JR 到王子。','003784069','19/31/P044231931'],
+  ['王子 · 魚星 北口店','市场鲜鱼与刺身','9,000','先到王子再吃饭，餐后步行逛市集。连锁酒场，菜式家常，省下晚餐后转车的时间。','日历显示可即时预约，具体时段待查。建议 19:00 开餐，除夕 22:00 闭店。','000029334','71/17/P051697117']
+ ]
+ $('main').innerHTML='<a href="index.html#343432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><div class="grid"></div><p class="note">两人套餐参考价，日元。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
+ $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice" aria-live="polite"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly aria-label="分享链接" style="width:100%"></div>'
+ options.forEach(([name,dish,total,desc,status,id,img],i)=>{
+  const url='https://www.hotpepper.jp/strJ'+id+'/'
+  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['推荐','寿司','最顺路'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
+ })
+ function choose(i){
+  document.querySelectorAll('article').forEach((card,j)=>{
+   const button=card.querySelector('button')
+   card.classList.toggle('chosen',i===j)
+   button.setAttribute('aria-pressed',i===j)
+   button.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
+   button.onclick=()=>choose(i===j?-1:j)
+  })
+  history.replaceState(null,'',location.pathname+'?eve=1'+(i<0?'':'#'+'ABC'[i]))
+  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+' · ¥'+options[i][2]
+  $('#share').disabled=i<0
+  $('#share').textContent='复制选择链接'
+  $('footer input').hidden=true
+ }
+ choose(/^#[ABC]$/.test(location.hash)?'ABC'.indexOf(location.hash[1]):-1)
+ $('#share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
+  catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
+ }
+}else{
+ addEventListener('scroll',scrollTab,{passive:true});scrollTab();paint()
+}
 </script></html>

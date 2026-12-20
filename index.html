@@ -286,6 +286,7 @@ function drawArt(){
  $('mall').innerHTML='<button class="accent" onclick="select(4,3)">'+icon('shopping-bag')+'1.03 奥莱与温泉</button><button class="accent" onclick="select(4,4)">'+icon('landmark')+'1.04 箱根双馆</button>'
  $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'用餐与备选</button>'
  $('mealGuide').onclick=()=>location.href='food/index.html#343432'
+ if(summaryMode||k===0)$('mall').insertAdjacentHTML('afterbegin','<button class="accent" onclick="location.href=\'food/index.html?eve=1\'">'+icon('utensils')+'12.31 跨年晚餐三选一</button>')
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  const meals=['台场希尔顿 · 樱寿司吧台，19:30 两人已订，现场结算。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
