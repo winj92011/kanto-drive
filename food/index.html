@@ -271,16 +271,42 @@ if(new URLSearchParams(location.search).has('eve')){
  $('nav').remove()
  $('#eveLink').remove()
  const options=[
-  ['赤羽 · 別邸 ろば炭魚','炭烤赤鯥与鳗鱼','17,600','围炉慢烤整鱼，配上热腾腾的关东煮。想尝冬天的日本风味，首选这家。','需店家回复。建议 18:30 开餐，餐后乘 JR 两站到王子。','003624746','60/87/P049436087'],
-  ['赤羽 · スシとおでん ほたる','赤醋寿司与关东煮','15,000','金目鲷握寿司、松露金枪鱼搭配高汤关东煮。想吃寿司又喜欢热闹酒场，选这里。','需店家回复。建议 18:30 开餐，餐后乘 JR 到王子。','003784069','19/31/P044231931'],
-  ['王子 · 魚星 北口店','市场鲜鱼与刺身','9,000','先到王子再吃饭，餐后步行逛市集。连锁酒场，菜式家常，省下晚餐后转车的时间。','日历显示可即时预约，具体时段待查。建议 19:00 开餐，除夕 22:00 闭店。','000029334','71/17/P051697117']
+  ['赤羽 · 別邸 ろば炭魚','炭烤赤鯥与鳗鱼','17,600','围炉慢烤整鱼，配上热腾腾的关东煮。想尝冬天的日本风味，可以考虑这家。','12 月 31 日中文平台不可选。日文平台只能申请，需店家回复，海外号码待核。','003624746','60/87/P049436087'],
+  ['赤羽 · スシとおでん ほたる','赤醋寿司与关东煮','15,000','金目鲷握寿司、松露金枪鱼搭配高汤关东煮。想吃寿司又喜欢热闹酒场，选这里。','此前查到 18:00，入住后时间紧。订座平台未接受新加坡号码，中国号码未验证。','003784069','19/31/P044231931'],
+  ['王子 · 魚星 北口店','松叶蟹海鲜锅与铁板牛肋排','11,000','先乘 JR 到王子，吃完步行去狐狸村。18:30 四档套餐均含两小时畅饮，中文平台支持 +65 和 +86。','19:00 官网仅订座，海外号码待核；19:30 未查到余位。','000029334','71/17/P051697117']
  ]
- $('main').innerHTML='<a href="index.html#343432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><div class="grid"></div><p class="note">两人套餐参考价，日元。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
+ $('main').innerHTML='<a href="index.html#343432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><div class="grid"></div><p class="note">双人参考价为日元，不含可能的平台费用。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
  $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice" aria-live="polite"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly aria-label="分享链接" style="width:100%"></div>'
  options.forEach(([name,dish,total,desc,status,id,img],i)=>{
   const url='https://www.hotpepper.jp/strJ'+id+'/'
-  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['推荐','寿司','最顺路'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
+  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['需申请','18:00','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
  })
+ const plans=[
+  ['海鲜盐汤锅与五种刺身',5000],
+  ['松叶蟹海鲜锅与铁板牛肋排',5500],
+  ['刺身船与贝类味噌锅',6000],
+  ['虎河豚涮锅与蒸鲍鱼',6500],
+  ['仅订座，现场点餐',0]
+ ]
+ const fish=document.querySelectorAll('article')[2]
+ fish.style.minWidth='0'
+ fish.querySelector('small:last-of-type').insertAdjacentHTML('beforebegin',`
+  <label>时间与套餐 · 每人
+   <select id="plan" style="display:block;width:100%;min-width:0;padding:9px 4px;margin-top:4px;font-size:16px;color:#175246;background:white;border:1px solid #abc3ba;border-radius:5px">
+    ${plans.map(([title,price],j)=>`<option value="${j}">${price?'18:30 · ¥'+price:'19:00'} · ${title}</option>`).join('')}
+   </select>
+  </label>
+  <a id="booking" target="_blank" rel="noopener"></a>`)
+ const plan=$('#plan')
+ function updatePlan(){
+  const [title,price]=plans[plan.value]
+  options[2][2]=(price*2).toLocaleString('en-US')
+  fish.querySelector('h3').textContent=title
+  fish.querySelector('em').textContent=price?'双人 ¥'+options[2][2]+'（含税）':'按现场点餐结算'
+  $('#booking').href=price?'https://tabelog.com/cn/booking/form_course/new?member=2&rcd=13314888&visit_date=20261231&visit_time=1830':'https://sakana-uosei.com/oji-kitaguchi/'
+  $('#booking').textContent=price?'中文订位页 · 18:30 双人':'鱼星官网 · 19:00 单订座'
+ }
+ plan.onchange=()=>{updatePlan();choose(2)}
  function choose(i){
   document.querySelectorAll('article').forEach((card,j)=>{
    const button=card.querySelector('button')
@@ -289,13 +315,16 @@ if(new URLSearchParams(location.search).has('eve')){
    button.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
    button.onclick=()=>choose(i===j?-1:j)
   })
-  history.replaceState(null,'',location.pathname+'?eve=1'+(i<0?'':'#'+'ABC'[i]))
-  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+' · ¥'+options[i][2]
+  history.replaceState(null,'',location.pathname+'?eve=1'+(i<0?'':'#'+'ABC'[i]+(i===2?'-'+plan.value:'')))
+  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+ (i===2&&plan.value==='4'?' · 19:00 单点':' · ¥'+options[i][2])
   $('#share').disabled=i<0
   $('#share').textContent='复制选择链接'
   $('footer input').hidden=true
  }
- choose(/^#[ABC]$/.test(location.hash)?'ABC'.indexOf(location.hash[1]):-1)
+ const saved=/^#([ABC])(?:-([0-4]))?$/.exec(location.hash)
+ plan.value=saved?.[2]??'1'
+ updatePlan()
+ choose(saved?'ABC'.indexOf(saved[1]):-1)
  $('#share').onclick=async()=>{
   try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
   catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
