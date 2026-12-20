@@ -257,11 +257,12 @@ const artDays=[
  url:driveTo('ニコニコレンタカー 成田空港店','Parking in ビーンズ赤羽'),nav:'自驾至赤羽停车场',
  source:translated(foxSchedule),label:'游行时间与地图 · 机翻',raw:foxSchedule,
  more:[['赤羽到王子 · JR','https://www.google.com/maps/dir/?api=1&hl=zh-CN&origin=赤羽駅&destination=王子駅&travelmode=transit'],['王子北口到观赏点','https://www.google.com/maps/dir/?api=1&hl=zh-CN&origin=王子駅北口&destination=北とぴあ&travelmode=walking'],['酒店与停车 · 机翻',translated('https://www.hotelmets.jp/akabane/access.html')]]},
- {...scenic[1],title:'从赤羽出发，开往富士山',desc:'赤羽 → 东京塔 → 中央道 → 河口湖',
- am:'09:30 在赤羽 Mets 吃早餐，11:00 前退房取车。视路况车览东京塔，拥堵就直接走中央道。',
- pm:'下午到河口湖，日落前沿湖散步。天黑前优先去 Fuji Gran Villa TOKI 办入住。',
- coords:[akabane,...scenic[1].coords.slice(1)],url:driveTo(mets,'Fuji Gran Villa TOKI','東京タワー'),more:[['直接去 TOKI',driveTo(mets,'Fuji Gran Villa TOKI')],road],
- read:'晚餐在 TOKI 房内吃鸡肉寿喜烧。20:00 前入住，次日 07:30–09:00 客房早餐。'},
+ {...scenic[1],title:'元旦开年面与富士山夕景',desc:'赤羽 → 中央道 → 富士吉田 → 河口湖 → TOKI',
+ am:'09:00 早餐，10:00 取车。路况好就短途车览东京塔，堵车直接上中央道。进入谈合坂下行服务区时先看路况和营业消息，再决定在哪吃。',
+ pm:'13:00–14:00 午餐，14:40 左右到河口湖长崎公园散步，争取 15:30–15:40 入住 TOKI。若晚点就缩短湖边停留，把夕景留给私人屋顶。',
+ tip:'B 新春祭优先，若人多或限定面售罄，改去已确认营业的 A。若到谈合坂时就预计赶不上两家，直接吃 D，不下高速折返。',
+ coords:[akabane,...scenic[1].coords.slice(1)],url:driveTo(mets,'Fuji Gran Villa TOKI','道の駅 富士吉田|長崎公園 河口湖'),more:[['B 新春祭 · 机翻',translated('https://www.fujiyoshida.net/event/index.php?p=138')],['A 牡蛎拉面导航',driveTo(mets,'麺喰処 じゃジャ旨 富士吉田')],['D 谈合坂下行导航',driveTo(mets,'EXPASA談合坂 下り')],['直接去 TOKI',driveTo(mets,'Fuji Gran Villa TOKI')],road],
+ read:'屋顶看富士山，18:30 左右房内鸡肉寿喜烧，晚间私人影院。次晨看山景，吃完客房早餐再退房。'},
  {...scenic[2],title:'从西湖的森林到山中湖',desc:'河口湖 → 西湖 → 精进湖 → 本栖湖 → 山中湖',stay:'山中湖',drive:'2.5–3.5',
  photo:3309,caption:'精进湖 · 一月的富士山',extra:3025,alt:'山中湖 · 黄昏',
  am:'早餐后沿西湖北岸往根场滨，精进湖他手合滨留 45 分钟。约 11:15 往河口湖折返，12:00 到山麓園吃围炉烧，双人现场候位。',
@@ -309,7 +310,7 @@ function drawArt(){
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  if(!summaryMode&&d.rail)$('body').querySelector('.map + .row small').textContent='实线自驾 · 虚线 JR 往返'
- const meals=['狐狸行列前晚餐待选：王子魚星 18:30 有松叶蟹海鲜锅等四档套餐，19:00 仅订座。想晚些吃，可选 19:00 赤羽烧肉缘或王子筑前屋烤串。原有明酒店和希尔顿寿司仅作备选，尚未取消。','TOKI · 房内鸡肉寿喜烧，套餐时段 16:00–23:59。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
+ const meals=['狐狸行列前晚餐待选：王子魚星 18:30 有松叶蟹海鲜锅等四档套餐，19:00 仅订座。想晚些吃，可选 19:00 赤羽烧肉缘或王子筑前屋烤串。原有明酒店和希尔顿寿司仅作备选，尚未取消。','午餐 B → A → D：首选道之驿富士吉田新春祭限定乌冬面；备选じゃジャ旨牡蛎泡沫拉面（元旦营业待核）；时间紧就在谈合坂下行吃拉面大皇。晚餐 TOKI 房内鸡肉寿喜烧，第二人餐食待确认。','山麓園围炉烧 → 酒店晚餐为先，和み寿喜烧备用。','田むら豆腐炸排 → 公共温泉 → CLAD 自助晚餐。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','早餐自理，留足加油、还车及接驳时间。']
  $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'12.31 赤羽 Mets 已订双早，晚餐待选，午夜看王子狐狸行列。1 至 3 日晚餐以酒店为主，3 日只泡公共温泉。4 日两人已订：11:30 箱根八十八，19:00 新浦安四十八漁場。':meals[k])+'<br><small>首晚已确认两人。1–3 日仅确认一人含早晚餐。</small> <a style="color:#125847" href="'+(!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html#343432')+'">查看菜单与备选 ›</a></div>')
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
