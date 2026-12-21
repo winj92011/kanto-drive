@@ -34,8 +34,33 @@ body:has(dialog[open]){overflow:hidden}summary{padding-block:12px;cursor:pointer
 .edition #body{margin-top:16px}.edition footer a{display:inline-flex;text-decoration:underline}
 @media(max-width:760px){.eDays{grid-template-columns:1fr}.edition #topActions strong{font-size:14px}}
 .edition footer:not(.artFoot),body:not(.edition) .artFoot{display:none}
+.tools #foodOpen,#foodClose{display:inline-flex;align-items:center;gap:6px;background:#ffda88;color:#182e29;font-weight:700;padding:9px 13px;border-radius:6px;font-size:16px;width:auto;height:auto}
+#foodOpen svg,#foodClose svg{width:18px;height:18px}
+#foodDialog{margin:auto;padding:0;border:none;width:min(1180px,96vw);height:94dvh;max-width:100%;max-height:100%;background:white}
+#foodDialog[open]{display:flex;flex-direction:column}
+#foodDialog::backdrop{background:#082720bd}
+#foodDialog .row{padding:8px 14px;background:#123a32;color:white;display:flex;align-items:center;justify-content:space-between}
+#foodDialog a{color:white;text-decoration:underline}
+#foodDialog iframe{flex:1;min-height:0;width:100%;border:0}
+@media(max-width:650px){#foodDialog{width:100%;height:100dvh}.tools #foodOpen{padding:9px;font-size:14px}}
 </style>
-<header id="cover"><nav><b>KANTO / 山海志</b><div class="tools"><button id="fav"></button><button id="share" title="分享行程" aria-label="分享行程"><i data-lucide="share-2"></i></button></div></nav><div id="head"></div></header>
+<header id="cover"><nav><b>KANTO / 山海志</b><div class="tools"><button id="foodOpen" aria-haspopup="dialog"><i data-lucide="utensils"></i>六日食帖</button><button id="fav"></button><button id="share" title="分享行程" aria-label="分享行程"><i data-lucide="share-2"></i></button></div></nav><div id="head"></div></header>
+<dialog id="foodDialog" aria-label="关东六日食帖">
+<div class="row"><button id="foodClose"><i data-lucide="arrow-left"></i>返回路书</button><a href="food/index.html?v=6#203432" target="_blank" rel="noopener">单独打开食帖</a></div>
+<iframe title="六日用餐安排与餐厅选择" allow="clipboard-write"></iframe>
+</dialog>
+<script>
+const dining=document.getElementById('foodDialog')
+const menuFrame=dining.querySelector('iframe')
+document.getElementById('foodOpen').onclick=()=>{
+ if(!menuFrame.hasAttribute('src'))menuFrame.src=dining.querySelector('a').href
+ dining.showModal()
+}
+document.getElementById('foodClose').onclick=()=>dining.close()
+dining.querySelector('a').onclick=event=>{
+ if(menuFrame.contentWindow.location.protocol!=='about:')event.currentTarget.href=menuFrame.contentWindow.location.href
+}
+</script>
 <main><div class="rail" id="routes"></div><div id="topActions"><strong id="lineName"></strong><div class="utility"><button id="overviewBtn"></button><button id="posterBtn"></button></div></div><div class="row" id="mall"></div><div class="row timeline" id="timeline"><div id="dates"></div><div class="tools"><button class="outline" id="play"></button><button class="outline" id="compare"></button></div></div><div id="styleD" class="variants" role="group" aria-label="D 线安排"></div><section id="body"></section></main>
 <footer><a href="#E">返回 E 线 · 富士五湖与箱根山脊</a><small>FIELD NOTES / 选线建议</small><h2>沿海自驾选 D，慢慢逛街选 A。</h2><p>D 线首选沼津连住，御殿场看山、购物、泡汤放在同一天。更喜欢湖景就换河口湖版。想搭海边电车就换镰仓与箱根版。若雪况不适合进山，优先考虑 A；B 适合看日出，C 适合走熔岩海岸。选好天气备选后，再核对住宿取消期限。四条线都只在 1 月 3 日泡汤。</p>
 <p>按每晚人民币 2,000 元以内筛单人房，优先锁定可取消的温泉宿，核对一泊二食与最晚到店时间。跨年看夜景，不把花火当作确定节目。图为沿线参考，地图连线不代表实际道路。</p>
