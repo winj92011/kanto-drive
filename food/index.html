@@ -4,20 +4,22 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#192e28;background:#f7f7f3;font:16px/1.6 system-ui,sans-serif;padding-bottom:115px}a{color:#176052;text-underline-offset:4px}button,a{touch-action:manipulation}button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:9px 12px;border-radius:6px}header{background:linear-gradient(90deg,#081a18dc,#081a1820),url(2.webp) center 55%/cover;color:white;padding:22px 0 30px}main,.wrap{width:min(1120px,92%);margin:auto}header a{color:white;text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,'Songti SC',serif}h1{font-size:38px;margin-top:40px}header p{font-size:15px}nav,footer{position:fixed;background:#fff;z-index:4;width:100%;box-shadow:0 0 12px #12282010}nav{position:sticky;top:0}nav .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}nav button{flex:1;border-radius:0;border-bottom:3px solid transparent;font-weight:bold;padding:12px 0}nav .on{color:#a13e23;border-color:#b74627}small{display:block;color:#53665f;font:13px/1.6 system-ui}section{scroll-margin-top:93px}h2{margin:28px 0 12px;font-size:23px}h2 span{color:#ad4227;font:600 14px system-ui;margin-right:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}article{background:white;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;box-shadow:0 1px 5px #18382a12}article.chosen{outline:3px solid #176052}figure{position:relative;margin:0}img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover}figure b{position:absolute;left:12px;top:12px;background:#163d33;color:white;font-size:13px;padding:4px 9px;border-radius:4px}figure a{position:absolute;right:8px;bottom:8px;color:white;background:#0009;padding:4px 8px;font-size:12px}article>div{padding:16px;display:flex;flex:1;flex-direction:column;gap:9px}h3{font-size:22px;line-height:1.4}article p{font-size:15px}article small{font-size:14px}em{color:#9f3a1b;font-style:normal;font-weight:600}article .row{margin-top:auto;font-size:14px;padding-top:8px}article button{color:#175246;background:#e6f0ea;font-weight:bold;min-width:105px}.chosen button,.primary{background:#155b4c;color:white}.note{font-size:14px;color:#52635d;margin-top:18px}footer{bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}footer button{font-size:15px}dialog{width:min(93%,490px);border:none;border-radius:8px;color:inherit;padding:20px;max-height:88dvh}dialog::backdrop{background:#09191090}dialog h2{margin:0}dialog p{margin:12px 0}textarea{font:14px/1.9 system-ui;width:100%;height:220px;padding:10px;background:#f4f6f2;border:none}#msg{color:#9f3a1b}#warning{font-size:13px;color:#93351e}#intro{background:#e5efe9;padding:12px;display:none}#intro button{text-decoration:underline}
 @media(max-width:780px){.grid{grid-template-columns:1fr}header{padding-top:14px}h1{margin-top:27px;font-size:33px}footer button{padding:10px 8px}article>div{padding:14px}h2{font-size:21px}nav button{font-size:15px}}
+@media(min-width:781px){#s1 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.day{scroll-margin-top:74px;border-top:1px solid #ccd6ce;margin-top:32px;padding-top:10px}
+.day h2{color:#175246}#tabs button{white-space:nowrap;font-size:14px;padding:13px 0}
+#lists article{min-width:0}#lists .row{flex-wrap:wrap}#lists figcaption{padding:8px}
 </style>
-<header><div class="wrap"><a href="../#E">‹ 关东山海志　/　E 线</a><h1>沿途食帖</h1><p>2027 年 1 月 1 至 4 日　·　酒店餐与沿途和食</p></div></header>
+<header><div class="wrap"><a href="../#E">‹ 关东山海志　/　E 线</a><h1>关东六日食帖</h1><p>12.31 至 01.05　·　两人自驾，沿途和食</p></div></header>
 <nav><div class="wrap" id="tabs"></div></nav>
-<div class="wrap" style="padding:14px 0" id="eveLink"><a href="?eve=1">12.31　狐狸行列前 · 跨年晚餐三选一 ›</a></div>
-<main><div id="intro">正在看朋友的选择，未覆盖本机清单。<button id="use">采用这份</button><button id="back">看我的</button></div>
-<h2>1、3 日住店用餐，2 日山中湖外食</h2>
-<p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两人同住安排。次日早餐 07:30–09:00 送到房间。</p>
-<p class="note">2 日 · 富士山花园酒店已确认双人大床含次日双早，不含晚餐。18:00 山中湖晚餐四选一，元旦假期营业及余位待核。3 日 · HOTEL CLAD 双人自助晚餐后，20:30 桧木私汤。<a href="?t2=1">5 日 · 成田 T2 双人午餐三选一</a></p>
-<p class="note">4 日双人已订：11:30 八十八，19:00 四十八漁場 新浦安店。凯悦原餐位已取消。外食价格默认日元 / 人，改选不影响实际订单。<a href="#303432">查看本次安排</a></p>
-<div id="lists"></div>
-<p class="note">如住宿含晚餐，外出前先告知酒店，餐费不一定能退。4 日晚餐按外食安排。饮酒请打车。</p>
+<main>
+<p class="note">两晚待选：<a href="#eve" onclick="jump('eve');return false">跨年晚餐</a>　<a href="#s1" onclick="jump('s1');return false">山中湖晚餐</a>。价格为日元，选择不会更改订单。</p>
+<div id="lists">
+<section class="day" id="eve"><h2>12.31　赤羽与王子</h2><p>早午餐 · 各自随航班安排</p><h3>晚餐待选 · 狐狸行列前</h3><p class="note">先停车入住。想晚点吃选 A 或 B；想吃海鲜锅选 C。新餐位落实前保留希尔顿寿司。除夕余位需复核。</p><div class="grid"></div></section>
+<section class="day" id="jan1"><h2>01.01　赤羽 → 河口湖</h2><p>09:00 早餐 · 赤羽 Mets 双早</p><h3>13:00 午餐 · 开年第一碗面</h3><p>首选道之驿富士吉田新春祭限定乌冬；售罄则选じゃジャ旨牡蛎泡沫拉面（先查营业）。堵车就提前在谈合坂下行吃拉面大皇。</p><h3>18:30 晚餐 · TOKI 房内鸡肉寿喜烧</h3><p>日落后在别墅用餐，不再开车。</p></section>
+<div id="days"></div><section class="day" id="t2"><h2>01.05　东京湾 → 成田</h2><p>早餐自理 · 08:45 出发，11:00 前还车。</p><h3>11:20 午餐 · T2 四楼安检前</h3><p>托运后现场选，12:10 前结束。排队太久就分开吃。</p><div class="grid"></div></section></div>
 <p class="note">资料查询于 2026.12.18。照片来自各店、品牌及当地旅游网站，点图片来源可看原页；菜色随季节变化。<a href="https://motosuko-honjintsukasa.jp/blogdetail?wgd=news-19&wgdo=sort-ASC">本栖湖营业公告</a> · <a href="https://www.tokinosumika.com/illumination/">时之栖灯光秀</a> · <a href="https://yonpachi-shinurayasu.toreta.at/">海鲜锅订位页</a></p></main>
 <footer><div class="wrap"><div id="warning"></div><div class="row"><strong id="count"></strong><button id="next">下一餐 ↓</button><button class="primary" id="summary">查看并分享</button></div></div></footer>
-<dialog id="box"><div class="row"><h2>六餐清单</h2><button id="close">关闭</button></div><p id="budget"></p><textarea readonly aria-label="选餐结果"></textarea><div class="row"><button id="copy">复制文字</button><button class="primary" id="url">复制选择链接</button></div><p id="msg"></p><small>清单仅保存在当前浏览器。把文字或链接发给同行人即可对比，不会自动提交或汇总。</small></dialog>
+<dialog id="box"><div class="row"><h2>六日用餐清单</h2><button id="close">关闭</button></div><p id="budget"></p><textarea readonly aria-label="选餐结果"></textarea><div class="row"><button id="copy">复制文字</button><button class="primary" id="url">复制选择链接</button></div><p id="msg"></p><small>清单仅保存在当前浏览器。把文字或链接发给同行人即可对比，不会自动提交或汇总。</small></dialog>
 <script>
 const data=[
  {
@@ -211,42 +213,43 @@ const data=[
 const $=s=>document.querySelector(s),dates=['富士五湖','御殿场','箱根与东京湾'],rec=[2,8,14,16],key='kanto-food-v1'
 const code=i=>(2+Math.floor(i/6))+'ABCDEF'[i%6],label=j=>(2+Math.floor(j/2))+'日'+(j%2?'晚餐':'午餐')
 const valid=s=>/^[0-3][0-5][0-3][0-4][0-3]{2}$/.test(s),read=()=>{try{return localStorage.getItem(key)}catch{}}
-let shared=valid(location.hash.slice(1)),picks=[...(shared?location.hash.slice(1):valid(read())?read():'303432')].map(Number)
+let shared=valid(location.hash.slice(1)),picks=[...(shared?location.hash.slice(1):valid(read())?read():'203432')].map(Number)
 if(picks[1]===4)picks[1]=0
 function go(j){$('#s'+j).scrollIntoView({behavior:'smooth'})}
-dates.forEach((d,i)=>$('#tabs').insertAdjacentHTML('beforeend','<button onclick="go('+2*i+')">1 月 '+(i+2)+' 日<small>'+d+'</small></button>'))
+function jump(id){document.getElementById(id).scrollIntoView()}
+const stops=['eve','jan1','s0','s2','s4','t2']
+stops.forEach((id,i)=>$('#tabs').insertAdjacentHTML('beforeend','<button onclick="jump(\''+id+'\')">'+(i?'1.0'+i:'12.31')+'</button>'))
 const hotelMeals={1:['推荐 · 海馬 Seahorse','富士熔岩烧、甲州牛、山中湖公鱼和忍野豆腐。双人估算 ¥6,000–12,000。<br><a href="https://lake-yamanakako.com/gourmet/10160" target="_blank">实景与介绍</a>　<a href="https://www.google.com/maps/search/?api=1&query=山中湖+郷土料理+海馬" target="_blank">地图</a>　'],3:['HOTEL CLAD · 新年自助','双人含早晚餐，晚餐后 20:30 桧木私汤。']}
 for(let j=0;j<6;j++){
  let cards=data.slice(j*3,j*3+3).map((v,k)=>{
  let i=j*3+k
- return `<article><figure><img src="${i}.webp" alt="${v.n} 店铺或菜品实拍"><b>${code(i)}${[14,16].includes(i)?' · 已订':rec.includes(i)?' · 推荐':''}</b><a target="_blank" rel="noopener" href="${v.source}">图片来源</a></figure>
- <div><small>${v.z} · ${v.n}</small><h3>${v.d}</h3><em>¥${v.p.replace('-',' 至 ')}</em><p>${v.a}</p><small>${v.t?'<em>'+v.t+' · </em>':''}${v.b}</small>
+ return `<article class="meal"><figure><img src="${i}.webp" alt="${v.n} 店铺或菜品实拍"><b>${code(i)}${[14,16].includes(i)?' · 已订':rec.includes(i)?' · 推荐':''}</b><a target="_blank" rel="noopener" href="${v.source}">图片来源</a></figure>
+ <div><small>${v.z} · ${v.n}</small><h3>${v.d}</h3><em>${j===1?'双人约 ¥'+v.p.split('-').map(n=>2*n).join('–'):'每人约 ¥'+v.p.replace('-',' 至 ')}</em><p>${v.a}</p><small>${v.t?'<em>'+v.t+' · </em>':''}${i===3?'不接预约。若选这家，建议先吃再入住，避开排队。':i===4?'晚餐需预约。前夜已吃寿喜烧，建议换涮锅。':v.b}</small>
  <div class="row"><a target="_blank" rel="noopener" href="${v.u}">店铺</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.n+' '+v.z.replace('奥莱','アウトレット').replace('御殿场','御殿場'))}">地图</a><button onclick="pick(${j},${k+1})"></button></div></div></article>`
  }).join('')
- $('#lists').insertAdjacentHTML('beforeend',`<section id="s${j}"><h2><span>01.0${2+Math.floor(j/2)}</span>${j%2?'晚餐':'午餐'} · ${['河口湖一带','山中湖','御殿场奥莱','御殿场','箱根山间','新浦安'][j]}</h2>${hotelMeals[j]?'<div style="background:#e6f0ea;padding:16px;margin-bottom:16px"><b>'+hotelMeals[j][0]+'</b><p>'+hotelMeals[j][1]+'</p><button class="primary" id="hotel'+j+'" onclick="pick('+j+','+(j===1?5:4)+')"></button></div>':''}<div class="grid">${cards}</div></section>`)
+ const notes=['早餐 · TOKI 客房送餐 07:30–09:00。午餐首选精进湖ことぶき，出发前核实新年营业。','17:00 富士山花园酒店入住，双人大床含次日双早，不含晚餐。18:00 外食，四家均需核实新年营业。','早餐 · 花园酒店双早，先问开餐时间。07:30 出发，午餐优先田むら豆腐炸排。','18:00 自助晚餐，入场时间待确认。20:30–21:30 双人桧木私汤已订。','早餐 · CLAD 双早。11:30 八十八双人已订，现场点餐。','19:00 四十八漁場双人已订，合计 ¥12,000。凯悦餐位已取消。']
+ $('#days').insertAdjacentHTML('beforeend',`<section class="day" id="s${j}"><h2><span>01.0${2+Math.floor(j/2)}</span>${j%2?'晚餐':'午餐'} · ${['河口湖一带','山中湖','御殿场奥莱','御殿场','箱根山间','新浦安'][j]}</h2><p class="note">${notes[j]}</p>${j===3?'<div style="background:#e6f0ea;padding:16px;margin-bottom:16px"><b>'+hotelMeals[j][0]+'</b><p>'+hotelMeals[j][1]+'</p><button class="primary" id="hotel'+j+'" onclick="pick('+j+','+(j===1?5:4)+')"></button></div>':''}${j===3?'<details><summary>查看酒店外的晚餐备选</summary>':''}<div class="grid">${cards}</div>${j===3?'</details>':''}</section>`)
 }
+const photo='https://lake-yamanakako.com/storage/tourism_attractions/10160/responsive_images/d4do3m8ktnUKIXNoqH34eyh6knd07IKR5UOtAjWk__1028_734.jpeg'
+$('#s1 .grid').insertAdjacentHTML('afterbegin',`<article id="horse"><figure><img src="${photo}" referrerpolicy="no-referrer" alt="海馬 · 山中湖观光协会实拍"><b>推荐 · 海馬</b><a target="_blank" href="${photo}">看大图</a></figure><div><small>山中湖 · 郷土料理 海馬</small><h3>富士熔岩烧与湖鲜</h3><em>双人约 ¥6,000–12,000</em><p>想吃山梨特色又不重复前一晚的寿喜烧，选这家。两人分享熔岩烧，搭配公鱼和忍野豆腐；偏爱牛肉可选甲州牛排。</p><small>平日末单 20:30，元旦假期另核。<a href="tel:+81555621616">0555-62-1616</a></small><div class="row">${hotelMeals[1][1].split('<br>')[1]}<button id="hotel1" onclick="pick(1,5)"></button></div></div></article>`)
 function paint(){
- $('#intro').style.display=shared?'block':'none'
- $('#intro').firstChild.textContent=location.hash==='#303432'?'当前为路书安排。':'正在查看分享清单。'
+ $('#horse').classList.toggle('chosen',picks[1]===5)
  for(const j of [1,3]){const b=$('#hotel'+j),on=picks[j]===(j===1?5:4);b.textContent=(on?'已选 ':'选 ')+(j===1?'海馬':'酒店晚餐');b.setAttribute('aria-pressed',on)}
- document.querySelectorAll('article').forEach((e,i)=>{
+ document.querySelectorAll('article.meal').forEach((e,i)=>{
  const on=picks[Math.floor(i/3)]===i%3+1,b=e.querySelector('button')
  e.classList.toggle('chosen',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 已选 '+code(i):'选 '+code(i)
  })
- $('#count').textContent='已选 '+picks.filter(Boolean).length+' / 6'
- $('#next').textContent=picks.includes(0)?'下一餐 ↓':'回顶部 ↑'
+ $('#count').textContent='待选：'+([evePick<0?'跨年':'',!picks[1]?'山中湖':''].filter(Boolean).join('、')||'已选好')
+ $('#next').textContent=evePick<0?'跨年':!picks[1]?'山中湖':'回顶部'
  $('#warning').textContent=picks[0]===2&&picks[1]===1?'两餐都有宽面，晚餐可换寿喜烧。':picks[1]===3&&picks[2]===1?'连续两餐鳗鱼，午餐可换寿司。':picks[2]===2&&picks[3]===2?'连续两餐生鱼，晚餐可换涮锅。':picks[5]===2?'19:00 已订，建议 14:30 离开箱根。':''
 }
 function save(){
- if(shared)history.replaceState(null,'','#'+picks.join(''))
- else try{localStorage.setItem(key,picks.join(''))}catch{}
+ history.replaceState(null,'',shareUrl())
+ if(!shared)try{localStorage.setItem(key,picks.join(''))}catch{}
  paint()
 }
 function pick(j,k){picks[j]=picks[j]===k?0:k;save()}
-$('#use').onclick=()=>{shared=false;history.replaceState(null,'',location.pathname);save()}
-$('#back').onclick=()=>location.replace(location.pathname+'?mine=1')
-window.onhashchange=()=>location.reload()
-$('#next').onclick=()=>picks.includes(0)?go(picks.indexOf(0)):scrollTo({top:0,behavior:'smooth'})
+$('#next').onclick=()=>evePick<0?jump('eve'):!picks[1]?jump('s1'):scrollTo({top:0})
 $('#summary').onclick=()=>{
  let lo=0,hi=0
  const lines=picks.map((p,j)=>{
@@ -257,71 +260,56 @@ $('#summary').onclick=()=>{
  const v=data[i],[a,b=a]=v.p.split('-').map(Number);lo+=a;hi+=b
  return label(j)+' '+code(i)+' '+v.n+' · '+v.d+([14,16].includes(i)?' · '+v.t+(i===16?'（含畅饮，两人共 12,000 日元）':'（现场点餐）'):'')
  })
- $('#budget').textContent='外食两人约 ¥'+(2*lo).toLocaleString()+' 至 ¥'+(2*hi).toLocaleString()+'（不含酒店加餐）'
- $('textarea').value=['关东食帖 · 2027 年 1 月','1日晚餐 TOKI 鸡肉寿喜烧',...lines].join('\n')
+ $('#budget').textContent='1 月 2–4 日所选外食两人约 ¥'+(2*lo)+' 至 ¥'+(2*hi)+'（不含酒店餐）'
+ $('textarea').value=['12.31 '+(evePick<0?'晚餐待选':options[evePick][0]+' '+(evePick===2?plans[plan.value][0]:'19:00')),'1日 Mets 早餐 · 富士吉田开年面 · TOKI 鸡肉寿喜烧',...lines,'5日 成田 T2 '+(airport<0?'现场选':lunch[airport][0])].join('\n')
  $('#msg').textContent='';$('#box').showModal()
 }
 $('#close').onclick=()=>$('#box').close()
 async function copy(s){try{await navigator.clipboard.writeText(s);$('#msg').textContent='已复制，可以发给同行人。'}catch{$('textarea').value=s;$('textarea').select();$('#msg').textContent='请长按选中的内容复制。'}}
 $('#copy').onclick=()=>{const t=$('textarea');if(t.value.startsWith('http')){$('#box').close();$('#summary').click()}copy(t.value)}
-$('#url').onclick=()=>copy(location.origin+location.pathname+location.search+'#'+picks.join(''))
-function scrollTab(){let day=0;for(let i=1;i<3;i++)if($('#s'+2*i).getBoundingClientRect().top<140)day=i;[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',day===i))}
-if(new URLSearchParams(location.search).has('t2')){
- document.title=$('header h1').textContent='成田 · 双人午餐'
- $('header p').textContent='01.05　T2 主楼 4F · 安检前'
- $('nav').remove()
- $('#eveLink').remove()
- $('main').innerHTML='<h2>先在三楼托运，再上楼吃饭</h2><div class="grid"></div><p class="note">建议 11:20–12:10。若排队影响登机，优先过安检。选择仅供分享，不会订座。</p>'
+const q=new URLSearchParams(location.search)
+let evePick=-1,airport=-1
+function shareUrl(){
+ const u=new URL(location.href)
+ u.searchParams.set('dinner',evePick<0?'': 'ABC'[evePick]+(evePick===2?plan.value:''))
+ u.searchParams.set('airport',airport<0?'':'ABC'[airport])
+ u.hash=picks.join('')
+ return u.href
+}
+$('#url').onclick=()=>copy(shareUrl())
+function scrollTab(){let day=0;stops.forEach((id,i)=>{if($('#'+id).getBoundingClientRect().top<140)day=i});[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',day===i))}
  const lunch=[
  ['筑地寿司好','築地すし好','天然金枪鱼握寿司配机场限定海鲜丼，两人各点一样。排队超过 10 分钟就换店。','t2_tsukiji_sushi_ko'],
  ['稻叶和幸','とんかつ いなば和幸','想吃热食就选炸猪排定食。一个选里脊、一个选腰内肉，现炸需留时间。','t2mn04_t0009x'],
  ['纸飞机','KAMI-HIKOKI','可看飞机，拉面、荞麦面和盖饭各自点。时间紧时优先。','t2_kamihikoki']
  ]
- $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly style="width:100%" aria-label="分享链接"></div>'
  lunch.forEach(([name,jp,desc,id],i)=>{
-  $('.grid').insertAdjacentHTML('beforeend',`<article><div><small>${'ABC'[i]} · ${jp}</small><h3>${name}</h3><p>${desc}</p><div class="row"><a target="_blank" rel="noopener" href="https://www.narita-airport.jp/zh-sc/shop/shop-search/${id}/">机场官网与位置</a><button>选 ${'ABC'[i]}</button></div></div></article>`)
+  $('#t2 .grid').insertAdjacentHTML('beforeend',`<article><div><small>${'ABC'[i]} · ${jp}</small><h3>${name}</h3><p>${desc}</p><div class="row"><a target="_blank" rel="noopener" href="https://www.narita-airport.jp/zh-sc/shop/shop-search/${id}/">机场官网与位置</a><button>选 ${'ABC'[i]}</button></div></div></article>`)
  })
  function pickLunch(i){
-  document.querySelectorAll('article').forEach((el,j)=>{
+  document.querySelectorAll('#t2 article').forEach((el,j)=>{
    el.classList.toggle('chosen',j===i)
    const b=el.querySelector('button')
    b.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
    b.onclick=()=>pickLunch(i===j?-1:j)
   })
-  $('#choice').textContent=i<0?'待选择':lunch[i][0]
-  $('#share').disabled=i<0
-  $('#share').textContent='复制选择链接'
-  $('footer input').hidden=true
-  history.replaceState(null,'',location.pathname+'?t2=1'+(i<0?'':'#'+'ABC'[i]))
- }
- pickLunch(['#A','#B','#C'].indexOf(location.hash))
- $('#share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
-  catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
- }
-}else if(new URLSearchParams(location.search).has('eve')){
- document.title='跨年晚餐 · 赤羽与王子'
- document.querySelector('header h1').textContent='跨年晚餐'
- document.querySelector('header p').textContent='2026.12.31　两人晚餐 · 王子狐狸行列前'
- $('nav').remove()
- $('#eveLink').remove()
+ airport=i;save()
+}
  const options=[
   ['赤羽 · ホルモン焼肉 縁 赤羽店','壶渍烤肉与牛杂','8,960（税前）','赤羽站东口步行 2 分钟。推荐缘得套餐，13 道菜配两小时畅饮，每人 4,480 日元未税。主打内脏，介意的话可以只订座。','19:00 两人可订。入住后最从容，约 21:00 吃完再乘 JR 两站到王子。','000683967','75/63/P018767563'],
   ['王子 · やきとん筑前屋 王子店','炭烤猪肉串与下酒菜','4,000–6,000（估算）','日式大众酒场，招牌是猪肉和内脏串烧。建议只订座、现场点菜。另有每人 1,650 日元的两小时畅饮，不含餐。','19:00 两人可订。JR 王子站北口步行约 8 分钟，除夕 22:00 闭店。餐后直接逛狐狸村。','001134009','00/49/P042180049'],
   ['王子 · 魚星 北口店','松叶蟹海鲜锅与铁板牛肋排','11,000','先乘 JR 到王子，吃完步行去狐狸村。18:30 四档套餐均含两小时畅饮，中文平台支持 +65 和 +86。','19:00 官网仅订座，海外号码待核；19:30 未查到余位。','000029334','71/17/P051697117']
  ]
- $('main').innerHTML='<a href="index.html#303432">查看 1 月用餐安排 ›</a><h2>赤羽吃完再出发，还是直接去王子？</h2><p style="margin-bottom:16px">想晚一点吃，选 A 或 B；想吃海鲜锅，选 C。三家中文订位页均提供 +65 和 +86。</p><div class="grid"></div><p class="note">双人参考价为日元，不含可能的平台费用。12 月 20 日查阅，除夕菜式及余位以店家为准。选择只用于分享，未订座，原希尔顿餐位保留。</p>'
- $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice" aria-live="polite"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly aria-label="分享链接" style="width:100%"></div>'
  options.forEach(([name,dish,total,desc,status,id,img],i)=>{
   const url='https://www.hotpepper.jp/strJ'+id+'/'
-  $('.grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['19:00 · 离酒店近','19:00 · 王子街头','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
+  $('#eve .grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['19:00 · 离酒店近','19:00 · 王子街头','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
   if(i<2){
    const link=document.createElement('a')
    link.href='https://tabelog.com/cn/booking/form_course/new?member=2&rcd='+['13043770','13188746'][i]+'&visit_date=20261231&visit_time=1900'
    link.textContent='中文订位页 · 19:00 双人'
    link.target='_blank'
    link.rel='noopener'
-   $('.grid').lastElementChild.querySelector('.row').before(link)
+   $('#eve .grid').lastElementChild.querySelector('.row').before(link)
   }
  })
  const plans=[
@@ -331,7 +319,7 @@ if(new URLSearchParams(location.search).has('t2')){
   ['虎河豚涮锅与蒸鲍鱼',6500],
   ['仅订座，现场点餐',0]
  ]
- const fish=document.querySelectorAll('article')[2]
+ const fish=document.querySelectorAll('#eve article')[2]
  fish.style.minWidth='0'
  fish.querySelector('small:last-of-type').insertAdjacentHTML('beforebegin',`
   <label>时间与套餐 · 每人
@@ -351,30 +339,22 @@ if(new URLSearchParams(location.search).has('t2')){
  }
  plan.onchange=()=>{updatePlan();choose(2)}
  function choose(i){
-  document.querySelectorAll('article').forEach((card,j)=>{
+  document.querySelectorAll('#eve article').forEach((card,j)=>{
    const button=card.querySelector('button')
    card.classList.toggle('chosen',i===j)
    button.setAttribute('aria-pressed',i===j)
    button.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
    button.onclick=()=>choose(i===j?-1:j)
   })
-  history.replaceState(null,'',location.pathname+'?eve=1&v=3'+(i<0?'':'#'+'ABC'[i]+(i===2?'-'+plan.value:'-19')))
-  $('#choice').textContent=i<0?'待选择':'已选 '+'ABC'[i]+ (i===2&&plan.value==='4'?' · 19:00 单点':' · ¥'+options[i][2].split('（')[0]+[' 未税',' 估',''][i])
-  $('#share').disabled=i<0
-  $('#share').textContent='复制选择链接'
-  $('footer input').hidden=true
- }
- const saved=/^#([ABC])(?:-([0-4]|19))?$/.exec(location.hash)
- const valid=saved&&(saved[1]==='C'?saved[2]!=='19':saved[2]==='19')
- plan.value=valid&&saved[1]==='C'?(saved[2]??'1'):'1'
- updatePlan()
- choose(valid?'ABC'.indexOf(saved[1]):-1)
- $('#share').onclick=async()=>{
-  try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
-  catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
- }
-}else{
- addEventListener('scroll',scrollTab,{passive:true});scrollTab();paint()
- if(new URLSearchParams(location.search).has('lake'))requestAnimationFrame(()=>go(1))
+ evePick=i;save()
 }
+const old=location.hash.slice(1)
+const e=q.get('dinner')??(q.has('eve')?old.replace('-19','').replace('-',''):'')
+const t=q.get('airport')??(q.has('t2')?old:'')
+plan.value=/^C[0-4]$/.test(e)?e[1]:'1'
+updatePlan()
+choose(/^[ABC][0-4]?$/.test(e)?'ABC'.indexOf(e[0]):-1)
+pickLunch(/^[ABC]$/.test(t)?'ABC'.indexOf(t):-1)
+addEventListener('scroll',scrollTab,{passive:true});scrollTab()
+if(q.has('lake')||q.has('eve')||q.has('t2')) requestAnimationFrame(()=>jump(q.has('lake')?'s1':q.has('eve')?'eve':'t2'))
 </script></html>
