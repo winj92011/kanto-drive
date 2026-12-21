@@ -195,7 +195,7 @@ const data=[
 const $=s=>document.querySelector(s),dates=['富士五湖','御殿场','箱根与东京湾'],rec=[0,8,14,16],key='kanto-food-v1'
 const code=i=>(2+Math.floor(i/6))+'ABCDEF'[i%6],label=j=>(2+Math.floor(j/2))+'日'+(j%2?'晚餐':'午餐')
 const valid=s=>/^[0-3][0-5][0-3][0-4][0-3]{2}$/.test(s),read=()=>{try{return localStorage.getItem(key)}catch{}}
-let shared=valid(location.hash.slice(1)),picks=[...(shared?location.hash.slice(1):valid(read())?read():'053432')].map(Number)
+let shared=valid(location.hash.slice(1)),picks=[...(shared?location.hash.slice(1):valid(read())?read():'153432')].map(Number)
 if(picks[0]>2)picks[0]=0
 if(picks[1]>2&&picks[1]!==5)picks[1]=0
 function go(j){$('#s'+j).scrollIntoView({behavior:'smooth'})}
@@ -210,7 +210,7 @@ for(let j=0;j<6;j++){
  <div><small>${v.z} · ${v.n}</small><h3>${v.d}</h3><em>${j===1?'双人约 ¥'+v.p.split('-').map(n=>2*n).join('–'):'每人约 ¥'+v.p.replace('-',' 至 ')}</em><p>${v.a}</p><small>${v.t?'<em>'+v.t+' · </em>':''}${i===3?'不接预约。若选这家，建议先吃再入住，避开排队。':i===4?'晚餐需预约。前夜已吃寿喜烧，建议换涮锅。':v.b}</small>
  <div class="row"><a target="_blank" rel="noopener" href="${v.u}">${i===4?'网上订位':'店铺'}</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.n+' '+v.z.replace('奥莱','アウトレット').replace('御殿场','御殿場'))}">地图</a><button onclick="pick(${j},${k+1})"></button></div></div></article>`
  }).join('')
- const notes=['早餐 · TOKI 客房送餐 07:30–09:00。本陣つかさ已公告营业，ことぶき假期营业未核实。','17:00 海馬直接到店，不等超过 20 分钟。备选庄ヤ现场排队；和み可查网订，1 月 2 日余位未确认。','早餐 · 花园酒店双早，先问开餐时间。07:30 出发，午餐优先田むら豆腐炸排。','18:00 自助晚餐，入场时间待确认。20:30–21:30 双人桧木私汤已订。','早餐 · CLAD 双早。11:30 八十八双人已订，现场点餐。','19:00 四十八漁場双人已订，合计 ¥12,000。凯悦餐位已取消。']
+ const notes=['早餐 · TOKI 客房送餐 07:30–09:00。11:00 本陣つかさ已选，现场就餐，ことぶき假期营业未核实。','17:00 海馬直接到店，不等超过 20 分钟。备选庄ヤ现场排队；和み可查网订，1 月 2 日余位未确认。','早餐 · 花园酒店双早，先问开餐时间。07:30 出发，午餐优先田むら豆腐炸排。','18:00 自助晚餐，入场时间待确认。20:30–21:30 双人桧木私汤已订。','早餐 · CLAD 双早。11:30 八十八双人已订，现场点餐。','19:00 四十八漁場双人已订，合计 ¥12,000。凯悦餐位已取消。']
  $('#days').insertAdjacentHTML('beforeend',`<section class="day" id="s${j}"><h2><span>01.0${2+Math.floor(j/2)}</span>${j%2?'晚餐':'午餐'} · ${['本栖湖与精进湖','山中湖','御殿场奥莱','御殿场','箱根山间','新浦安'][j]}</h2><p class="note">${notes[j]}</p>${j===3?'<div style="background:#e6f0ea;padding:16px;margin-bottom:16px"><b>'+hotelMeals[j][0]+'</b><p>'+hotelMeals[j][1]+'</p><button class="primary" id="hotel'+j+'" onclick="pick('+j+','+(j===1?5:4)+')"></button></div>':''}${j===3?'<details><summary>查看酒店外的晚餐备选</summary>':''}<div class="grid">${cards}</div>${j===3?'</details>':''}</section>`)
 }
 const photo='https://lake-yamanakako.com/storage/tourism_attractions/10160/responsive_images/d4do3m8ktnUKIXNoqH34eyh6knd07IKR5UOtAjWk__1028_734.jpeg'
