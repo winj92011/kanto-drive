@@ -43,6 +43,12 @@ body:has(dialog[open]){overflow:hidden}summary{padding-block:12px;cursor:pointer
 #foodDialog a{color:white;text-decoration:underline}
 #foodDialog iframe{flex:1;min-height:0;width:100%;border:0}
 @media(max-width:650px){#foodDialog{width:100%;height:100dvh}.tools #foodOpen{padding:9px;font-size:14px}}
+.prep{margin:16px 0;border-block:1px solid #b8cec4}
+.prep summary{font-weight:700;color:#155348}
+.prep label{display:flex;gap:10px;align-items:center;min-height:46px;padding:7px 0;border-top:1px solid #e3ebe6;line-height:1.5}
+.prep input{accent-color:#186458;width:20px;height:20px;flex:none}
+.prep input:checked+span{text-decoration:line-through;color:#60766d}
+.prep summary small{float:right}
 </style>
 <header id="cover"><nav><b>KANTO / 山海志</b><div class="tools"><button id="foodOpen" aria-haspopup="dialog"><i data-lucide="utensils"></i>六日食帖</button><button id="fav"></button><button id="share" title="分享行程" aria-label="分享行程"><i data-lucide="share-2"></i></button></div></nav><div id="head"></div></header>
 <dialog id="foodDialog" aria-label="关东六日食帖">
@@ -52,10 +58,23 @@ body:has(dialog[open]){overflow:hidden}summary{padding-block:12px;cursor:pointer
 <script>
 const dining=document.getElementById('foodDialog')
 const menuFrame=dining.querySelector('iframe')
-document.getElementById('foodOpen').onclick=()=>{
- if(!menuFrame.hasAttribute('src'))menuFrame.src=dining.querySelector('a').href
- dining.showModal()
+let targetMeal
+function positionMeal(){
+ const doc=menuFrame.contentDocument
+ if(!doc?.getElementById('tabs'))return
+ if(targetMeal)doc.getElementById(targetMeal)?.scrollIntoView()
+ else menuFrame.contentWindow.scrollTo(0,0)
 }
+menuFrame.onload=positionMeal
+function openMeals(id){
+ stop()
+ targetMeal=id
+ dining.showModal()
+ if(!menuFrame.hasAttribute('src'))menuFrame.src='food/index.html?v=8#203432'
+ else positionMeal()
+}
+const mealStops=['eve','jan1','s0','s2','s4','t2']
+document.getElementById('foodOpen').onclick=()=>openMeals(summaryMode?null:mealStops[k])
 document.getElementById('foodClose').onclick=()=>dining.close()
 dining.querySelector('a').onclick=event=>{
  if(menuFrame.contentWindow.location.protocol!=='about:')event.currentTarget.href=menuFrame.contentWindow.location.href
@@ -318,6 +337,32 @@ function artMap(){
  return maps[3].slice(0,mapStart)+'<text x="36" y="64" fill="#186458" font-size="33">E　富士五湖与箱根山脊</text><polyline fill="none" stroke="#78a69d" stroke-width="5" points="'+artDays.flatMap(d=>d.coords).join(' ')+'"/>'+marks.map(([x,y,s,a,b])=>'<circle r="7" cx="'+x+'" cy="'+y+'" fill="#186458"/><text font-size="27" fill="#143f40" text-anchor="middle" x="'+(x+a)+'" y="'+(y+b)+'">'+s+'</text>').join('')+'</svg>'
 }
 
+function addPrep(){
+ const tasks=[
+ '核对护照、驾照原件和国际驾照，备好入境资料',
+ '确认跨年新餐位后，再取消希尔顿寿司',
+ '核对元旦午餐和精进湖午餐的新年营业时间',
+ '选定山中湖晚餐，确认营业及能否订位',
+ '确认 CLAD 自助入场时间，留出 20:30 私汤时间',
+ '出发前查山区积雪、道路管制及租车冬胎配置'
+ ]
+ const key='kanto-prep-2027-v1'
+ let mask=0
+ try{mask=Number(localStorage.getItem(key))||0}catch{}
+ const box=document.createElement('details')
+ box.className='prep'
+ box.innerHTML='<summary>行前清单 <small></small></summary>'+tasks.map((t,i)=>'<label><input type="checkbox" '+(mask&(1<<i)?'checked':'')+'><span>'+t+'</span></label>').join('')
+ function count(){
+  box.querySelector('small').textContent=box.querySelectorAll(':checked').length+' / '+tasks.length+' · 本机'
+ }
+ box.onchange=()=>{
+  count()
+  try{localStorage.setItem(key,[...box.querySelectorAll('input')].reduce((m,b,i)=>m|(Number(b.checked)<<i),0))}
+  catch{box.querySelector('small').textContent='本次有效'}
+ }
+ count()
+ $('body').prepend(box)
+}
 function drawArt(){
  const d=artDays[k],color='#186458'
  document.documentElement.style.setProperty('--c',color)
@@ -329,14 +374,21 @@ function drawArt(){
  $('cover').style.backgroundImage='linear-gradient(0deg,#061d28e8,transparent 82%),url('+images[summaryMode?3014:d.photo]+')'
  $('head').innerHTML=summaryMode?'<b>2026.12.31 / 2027.01.05</b><h1>富士五湖与箱根山脊</h1><p>六天五晚 · 御殿场温泉 · 芦之湖与成川</p>':'<b>'+dates[k]+'　/　DAY 0'+(k+1)+'</b><h1>'+d.title+'</h1><div class="row"><p>'+d.desc+'</p>'+link(links[d.photo],d.caption+credit(d.photo))+'</div>'
  $('mall').innerHTML='<button class="accent" onclick="select(4,3)">'+icon('shopping-bag')+'1.03 奥莱与温泉</button><button class="accent" onclick="select(4,4)">'+icon('landmark')+'1.04 箱根山脊</button>'
- $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+'用餐与备选</button>'
- $('mealGuide').onclick=()=>location.href=!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html#343432'
- if(summaryMode||k===0)$('mall').insertAdjacentHTML('afterbegin','<button class="accent" onclick="location.href=\'food/index.html?eve=1&v=3\'">'+icon('utensils')+'12.31 跨年晚餐三选一</button>')
+ $('mall').innerHTML+='<button class="accent" id="mealGuide">'+icon('utensils')+(summaryMode?'六日食帖':'今日餐食')+'</button>'
+ $('mealGuide').onclick=()=>$('foodOpen').click()
  $('dates').innerHTML=artDays.map((a,i)=>'<button aria-pressed="'+(i===k)+'" onclick="select(4,'+i+')">'+dates[i].slice(0,5)+'<small>'+a.stay.replace('还车','')+'</small></button>').join('')
  $('body').innerHTML=summaryMode?'<div class="eDays">'+artDays.map((a,i)=>'<button onclick="select(4,'+i+')"><img class="photo" src="'+images[a.photo]+'" alt="'+a.caption+'"><b>'+dates[i]+' · '+a.stay+'</b><strong>'+a.title+'</strong><span>'+a.desc+'</span></button>').join('')+'</div>':dayView(d,color)
  if(!summaryMode&&d.rail)$('body').querySelector('.map + .row small').textContent='实线自驾 · 虚线 JR 往返'
  const meals=['狐狸行列前晚餐待选：王子魚星 18:30 有松叶蟹海鲜锅等四档套餐，19:00 仅订座。想晚些吃，可选 19:00 赤羽烧肉缘或王子筑前屋烤串。有明住宿已免费取消，希尔顿寿司保留。','午餐 B → A → D：首选道之驿富士吉田新春祭限定乌冬面；备选じゃジャ旨牡蛎泡沫拉面（元旦营业待核）；时间紧就在谈合坂下行吃拉面大皇。晚餐 TOKI 房内鸡肉寿喜烧，按两人同住及次晨双早安排。','精进湖 ことぶき 药膳宽面（新年营业待核），若休息先在本栖湖松风吃鹿肉咖喱（出发前确认）。18:00 山中湖外食，海馬熔岩烧、和み、庄ヤ、風坊四选一。','田むら豆腐炸排 → CLAD 双人自助晚餐 → 20:30 桧木私汤。','双人已订：11:30 箱根とうふ茶屋 八十八，现场点餐。19:00–21:00 四十八漁場 新浦安店，金枪鱼与寒鰤寿喜烧含畅饮，两人共 12,000 日元（含税）。凯悦 19:30 餐位已取消，住宿保留。','T2 主楼四层安检前一起吃午餐：筑地寿司好、稻叶和幸或纸飞机。']
  $('body').insertAdjacentHTML('afterbegin','<div style="margin:14px 0;padding:12px 15px;border-left:3px solid #186458;background:#edf5ee;line-height:1.7"><b>用餐安排</b>　'+(summaryMode?'12.31 赤羽 Mets 已订双早，晚餐待选，午夜看王子狐狸行列。2 日山中湖外食，3 日20:30 双人桧木私汤。4 日两人已订：11:30 箱根八十八，19:00 新浦安四十八漁場。':meals[k])+'<br><small>2 日富士山花园酒店已确认双人大床含双早；3 日 CLAD 含双人早晚餐。</small>'+(summaryMode?'<p><b>待选晚餐</b>　<a href="food/index.html?eve=1">12.31 狐狸行列前</a> · <a href="food/index.html?lake=1#203432">1.2 山中湖</a><br><small>跨年新餐位确认后再取消希尔顿寿司。山中湖先核实新年营业和余位，其他选项保留备用。</small></p>':'')+' <a style="color:#125847" href="'+(!summaryMode&&k===5?'food/index.html?t2=1':!summaryMode&&k===0?'food/index.html?eve=1':'food/index.html'+(k===2?'?lake=1':'')+'#203432')+'">查看菜单与备选 ›</a></div>')
+ const note=$('body').firstElementChild
+ note.querySelectorAll('a').forEach(link=>{
+  link.onclick=event=>{
+   event.preventDefault()
+   openMeals(link.search.includes('lake')?'s1':link.search.includes('eve')?'eve':summaryMode?null:mealStops[k])
+  }
+ })
+ if(summaryMode)addPrep()
  history.replaceState(null,'',summaryMode?'#E':'#E'+(k+1))
  controls()
 }
