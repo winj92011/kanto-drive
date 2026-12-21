@@ -14,7 +14,7 @@
 <main>
 <p class="note">用餐选择：<a href="#eve" onclick="jump('eve');return false">跨年晚餐</a>　<a href="#s1" onclick="jump('s1');return false">山中湖晚餐</a>。价格为日元，选择不会更改订单。</p>
 <div id="lists">
-<section class="day" id="eve"><h2>12.31　赤羽与王子</h2><p>早午餐 · 各自随航班安排</p><h3>19:00 赤羽烧肉缘 · 待确认</h3><p class="note">先停车入住。想晚点吃选 A 或 B；想吃海鲜锅选 C。新餐位落实前保留希尔顿寿司。除夕余位需复核。</p><div class="grid"></div></section>
+<section class="day" id="eve"><h2>12.31　赤羽与王子</h2><p>早午餐 · 各自随航班安排</p><h3>19:00 赤羽烧肉缘 · 双人已订</h3><p class="note">先停车入住。希尔顿寿司已取消。A 已订，B、C 仅备选。当天取消收套餐全额，平台费不退。</p><div class="grid"></div></section>
 <section class="day" id="jan1"><h2>01.01　赤羽 → 河口湖</h2><p>09:00 早餐 · 赤羽 Mets 双早</p><h3>13:00 午餐 · 开年第一碗面</h3><p>首选道之驿富士吉田新春祭限定乌冬；售罄则选じゃジャ旨牡蛎泡沫拉面（先查营业）。堵车就提前在谈合坂下行吃拉面大皇。</p><h3>18:30 晚餐 · TOKI 房内鸡肉寿喜烧</h3><p>日落后在别墅用餐，不再开车。</p></section>
 <div id="days"></div><section class="day" id="t2"><h2>01.05　东京湾 → 成田</h2><p>早餐自理 · 08:45 出发，11:00 前还车。</p><h3>11:20 午餐 · T2 四楼安检前</h3><p>托运后现场选，12:10 前结束。排队太久就分开吃。</p><div class="grid"></div></section></div>
 <p class="note">资料查询于 2026.12.18。照片来自各店、品牌及当地旅游网站，点图片来源可看原页；菜色随季节变化。<a href="https://motosuko-honjintsukasa.jp/blogdetail?wgd=news-19&wgdo=sort-ASC">本栖湖营业公告</a> · <a href="https://www.tokinosumika.com/illumination/">时之栖灯光秀</a> · <a href="https://yonpachi-shinurayasu.toreta.at/">海鲜锅订位页</a></p></main>
@@ -280,14 +280,14 @@ function scrollTab(){let day=0;stops.forEach((id,i)=>{if($('#'+id).getBoundingCl
  airport=i;save()
 }
  const options=[
-  ['赤羽 · ホルモン焼肉 縁 赤羽店','壶渍烤肉与牛杂','8,960（税前）','赤羽站东口步行 2 分钟。推荐缘得套餐，13 道菜配两小时畅饮，每人 4,480 日元未税。主打内脏，介意的话可以只订座。','双人订位待确认。入住后最从容，约 21:00 吃完再乘 JR 两站到王子。','000683967','75/63/P018767563'],
-  ['王子 · やきとん筑前屋 王子店','炭烤猪肉串与下酒菜','4,000–6,000（估算）','日式大众酒场，招牌是猪肉和内脏串烧。建议只订座、现场点菜。另有每人 1,650 日元的两小时畅饮，不含餐。','双人订位待确认。JR 王子站北口步行约 8 分钟，除夕 22:00 闭店。餐后直接逛狐狸村。','001134009','00/49/P042180049'],
+  ['赤羽 · ホルモン焼肉 縁 赤羽店','壶渍烤肉与牛杂','8,960（税前）','赤羽站东口步行 2 分钟。已订缘得套餐，13 道菜配两小时畅饮，每人 4,480 日元未税。餐费到店支付，另计平台费 880 日元。','已确认双人。入住后步行到店，约 21:00 吃完再乘 JR 两站到王子。','000683967','75/63/P018767563'],
+  ['王子 · やきとん筑前屋 王子店','炭烤猪肉串与下酒菜','4,000–6,000（估算）','日式大众酒场，招牌是猪肉和内脏串烧。建议只订座、现场点菜。另有每人 1,650 日元的两小时畅饮，不含餐。','备选，未订。JR 王子站北口步行约 8 分钟，除夕 22:00 闭店。餐后直接逛狐狸村。','001134009','00/49/P042180049'],
   ['王子 · 魚星 北口店','松叶蟹海鲜锅与铁板牛肋排','11,000','先乘 JR 到王子，吃完步行去狐狸村。18:30 四档套餐均含两小时畅饮，中文平台支持 +65 和 +86。','19:00 官网仅订座，海外号码待核；19:30 未查到余位。','000029334','71/17/P051697117']
  ]
  options.forEach(([name,dish,total,desc,status,id,img],i)=>{
   const url='https://www.hotpepper.jp/strJ'+id+'/'
   $('#eve .grid').insertAdjacentHTML('beforeend',`<article><figure><img referrerpolicy="no-referrer" alt="${name} 店铺照片" src="https://imgfp.hotp.jp/IMGH/${img}/${img.split('/').pop()}_480.jpg"><b>${'ABC'[i]} · ${['19:00 · 离酒店近','19:00 · 王子街头','推荐 · 18:30'][i]}</b><a href="${url}">图片来源</a></figure><div><small>${name}</small><h3>${dish}</h3><em>双人 ¥${total}</em><p>${desc}</p><small>${status}</small><div class="row"><a href="${url}course/" target="_blank" rel="noopener">菜单实拍</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">地图</a><button></button></div></div></article>`)
-  if(i<2){
+  if(i===1){
    const link=document.createElement('a')
    link.href='https://tabelog.com/cn/booking/form_course/new?member=2&rcd='+['13043770','13188746'][i]+'&visit_date=20261231&visit_time=1900'
    link.textContent='中文订位页 · 19:00 双人'
