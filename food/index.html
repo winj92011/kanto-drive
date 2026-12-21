@@ -10,8 +10,8 @@
 <div class="wrap" style="padding:14px 0" id="eveLink"><a href="?eve=1">12.31　狐狸行列前 · 跨年晚餐三选一 ›</a></div>
 <main><div id="intro">正在看朋友的选择，未覆盖本机清单。<button id="use">采用这份</button><button id="back">看我的</button></div>
 <h2>1、3 日住店用餐，2 日山中湖外食</h2>
-<p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两位成人同住询价，入住前须完成两人登记。次日早餐 07:30–09:00 送到房间。</p>
-<p class="note">2 日 · 18:00 山中湖晚餐四选一，元旦假期营业及余位待核。3 日 · HOTEL CLAD 双人自助晚餐后，20:30 桧木私汤。<a href="?t2=1">5 日 · 成田 T2 双人午餐三选一</a></p>
+<p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两人同住安排。次日早餐 07:30–09:00 送到房间。</p>
+<p class="note">2 日 · 富士山花园酒店已确认双人大床含次日双早，不含晚餐。18:00 山中湖晚餐四选一，元旦假期营业及余位待核。3 日 · HOTEL CLAD 双人自助晚餐后，20:30 桧木私汤。<a href="?t2=1">5 日 · 成田 T2 双人午餐三选一</a></p>
 <p class="note">4 日双人已订：11:30 八十八，19:00 四十八漁場 新浦安店。凯悦原餐位已取消。外食价格默认日元 / 人，改选不影响实际订单。<a href="#303432">查看本次安排</a></p>
 <div id="lists"></div>
 <p class="note">如住宿含晚餐，外出前先告知酒店，餐费不一定能退。4 日晚餐按外食安排。饮酒请打车。</p>
@@ -264,7 +264,7 @@ $('#summary').onclick=()=>{
 $('#close').onclick=()=>$('#box').close()
 async function copy(s){try{await navigator.clipboard.writeText(s);$('#msg').textContent='已复制，可以发给同行人。'}catch{$('textarea').value=s;$('textarea').select();$('#msg').textContent='请长按选中的内容复制。'}}
 $('#copy').onclick=()=>{const t=$('textarea');if(t.value.startsWith('http')){$('#box').close();$('#summary').click()}copy(t.value)}
-$('#url').onclick=()=>copy(location.origin+location.pathname+'#'+picks.join(''))
+$('#url').onclick=()=>copy(location.origin+location.pathname+location.search+'#'+picks.join(''))
 function scrollTab(){let day=0;for(let i=1;i<3;i++)if($('#s'+2*i).getBoundingClientRect().top<140)day=i;[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',day===i))}
 if(new URLSearchParams(location.search).has('t2')){
  document.title=$('header h1').textContent='成田 · 双人午餐'
