@@ -11,7 +11,7 @@
 <main><div id="intro">正在看朋友的选择，未覆盖本机清单。<button id="use">采用这份</button><button id="back">看我的</button></div>
 <h2>元旦起，三晚在酒店吃</h2>
 <p class="note">1 日 · TOKI 房内鸡肉寿喜烧，16:00–23:59。按两位成人同住询价，入住前须完成两人登记。次日早餐 07:30–09:00 送到房间。</p>
-<p class="note">2 日 · 富士山花园酒店自助晚餐为先。3 日 · HOTEL CLAD 公共温泉后吃酒店自助，不订私汤。五晚均计划两人同住，第二人待酒店确认。1–3 日只确认一人含早晚餐。</p>
+<p class="note">2 日 · 富士山花园酒店自助晚餐为先。3 日 · HOTEL CLAD 双人自助晚餐后，20:30 桧木私汤。<a href="?t2=1">5 日 · 成田 T2 双人午餐三选一</a></p>
 <p class="note">4 日双人已订：11:30 八十八，19:00 四十八漁場 新浦安店。凯悦原餐位已取消。外食价格为日元 / 人，改选不影响实际订单。<a href="#343432">查看本次安排</a></p>
 <div id="lists"></div>
 <p class="note">如住宿含晚餐，外出前先告知酒店，餐费不一定能退。4 日晚餐按外食安排。饮酒请打车。</p>
@@ -264,7 +264,40 @@ async function copy(s){try{await navigator.clipboard.writeText(s);$('#msg').text
 $('#copy').onclick=()=>{const t=$('textarea');if(t.value.startsWith('http')){$('#box').close();$('#summary').click()}copy(t.value)}
 $('#url').onclick=()=>copy(location.origin+location.pathname+'#'+picks.join(''))
 function scrollTab(){let day=0;for(let i=1;i<3;i++)if($('#s'+2*i).getBoundingClientRect().top<140)day=i;[...$('#tabs').children].forEach((b,i)=>b.classList.toggle('on',day===i))}
-if(new URLSearchParams(location.search).has('eve')){
+if(new URLSearchParams(location.search).has('t2')){
+ document.title=$('header h1').textContent='成田 · 双人午餐'
+ $('header p').textContent='01.05　T2 主楼 4F · 安检前'
+ $('nav').remove()
+ $('#eveLink').remove()
+ $('main').innerHTML='<h2>先在三楼托运，再上楼吃饭</h2><div class="grid"></div><p class="note">建议 11:20–12:10。若排队影响登机，优先过安检。选择仅供分享，不会订座。</p>'
+ const lunch=[
+ ['筑地寿司好','築地すし好','天然金枪鱼握寿司配机场限定海鲜丼，两人各点一样。排队超过 10 分钟就换店。','t2_tsukiji_sushi_ko'],
+ ['稻叶和幸','とんかつ いなば和幸','想吃热食就选炸猪排定食。一个选里脊、一个选腰内肉，现炸需留时间。','t2mn04_t0009x'],
+ ['纸飞机','KAMI-HIKOKI','可看飞机，拉面、荞麦面和盖饭各自点。时间紧时优先。','t2_kamihikoki']
+ ]
+ $('footer').innerHTML='<div class="wrap"><div class="row"><strong id="choice"></strong><button class="primary" id="share">复制选择链接</button></div><input hidden readonly style="width:100%" aria-label="分享链接"></div>'
+ lunch.forEach(([name,jp,desc,id],i)=>{
+  $('.grid').insertAdjacentHTML('beforeend',`<article><div><small>${'ABC'[i]} · ${jp}</small><h3>${name}</h3><p>${desc}</p><div class="row"><a target="_blank" rel="noopener" href="https://www.narita-airport.jp/zh-sc/shop/shop-search/${id}/">机场官网与位置</a><button>选 ${'ABC'[i]}</button></div></div></article>`)
+ })
+ function pickLunch(i){
+  document.querySelectorAll('article').forEach((el,j)=>{
+   el.classList.toggle('chosen',j===i)
+   const b=el.querySelector('button')
+   b.textContent=(i===j?'已选 ':'选 ')+'ABC'[j]
+   b.onclick=()=>pickLunch(i===j?-1:j)
+  })
+  $('#choice').textContent=i<0?'待选择':lunch[i][0]
+  $('#share').disabled=i<0
+  $('#share').textContent='复制选择链接'
+  $('footer input').hidden=true
+  history.replaceState(null,'',location.pathname+'?t2=1'+(i<0?'':'#'+'ABC'[i]))
+ }
+ pickLunch(['#A','#B','#C'].indexOf(location.hash))
+ $('#share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);$('#share').textContent='链接已复制'}
+  catch{const field=$('footer input');field.value=location.href;field.hidden=false;field.select()}
+ }
+}else if(new URLSearchParams(location.search).has('eve')){
  document.title='跨年晚餐 · 赤羽与王子'
  document.querySelector('header h1').textContent='跨年晚餐'
  document.querySelector('header p').textContent='2026.12.31　两人晚餐 · 王子狐狸行列前'
